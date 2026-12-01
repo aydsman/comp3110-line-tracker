@@ -1,6 +1,20 @@
-# Mujtaba regression audit — November 19 update
+# Mujtaba regression audit — final release
 
-## Current release decision — blocked pending team handoffs
+## Final release sign-off — 27 November 2026
+
+I reran the full QA matrix against the exact nominated Windows CI package for commit `be967fbde5962df005ef728d4e81eefadef732dd` (artifact `15172222992` from [run 45940106720](https://github.com/aydsman/comp3110-line-tracker/actions/runs/45940106720)). The package SHA-256 is `e3fcddbf8be7868e1f47443524b09a4e2b8deeebac5ede14c757cc605013d8c2`, the application JAR is `202b9d256b194b33fe1a15b9e350e37337a4933d5a3d4d951f826a4958a5926f`, and the run used the bundled Temurin `17.0.21+9` runtime.
+
+I recovered the original private benchmark archive (SHA-256 `d29b174a6b381ebf0a86ecd44981224d0da8c57259e7279270132f1cb945e604`) and ran `scripts/verify_release.py` with the bundled runtime, the real code revision, and both the default 4-million-cell profile and the explicit 8-million-cell profile.
+
+- All 13 evaluator tests passed with no skips; 32 cases passed structural validation; all 71 CLI audit checks passed.
+- The new dataset completed every profile: development 97.31% baseline / 99.15% advanced, reserved test 82.01% / 94.87%, fixtures 88.89% / 100.00%. Exact real split recovery is 5/15; the synthetic split passes.
+- The existing benchmark advanced profile scores 87.63% pair F1 at 8m (baseline 32.89%), with checked-reference F1 89.81%.
+- The default 4m profile still reports the same two resource-limit failures (`DeltaProcessor-1-2`, 4,279,920 cells; `GC-1-2`, 4,797,910 cells). The 8m profile completes all 28 comparisons. Reference labels and similarity thresholds are unchanged.
+- `verify_release.py` returned `QA complete` with `changed_inputs: []`.
+
+Full evidence is in `docs/qa/nov27/`. PR #14 was approved and merged, and `main` `8b82cd2b` was released as v1.0.0 with Windows, Linux and macOS packages. Windows GUI acceptance is recorded on PR #14; Linux/macOS archive acceptance and course submission remain separate.
+
+## Historical release decision — November 19 (superseded)
 
 On November 19, Mujtaba's available QA work was rerun against the verified Windows CI package from [Ali's workflow run](https://github.com/aydsman/comp3110-line-tracker/actions/runs/43065413938). The downloaded Actions artifact SHA-256 matched GitHub's published digest. Package metadata identifies clean CI test-merge commit `8abe07f2b1759c585fe484b1277b87745aeabfe7`, whose parents are development `c8664a89cf378c01d0dadb3c33c711d9621e132f` and Ali's feature branch `2cab3a9ce64a02a1119653ba4c9aa6578d111222`. This is explicitly a feature-branch test package, not a nominated final integrated release.
 
