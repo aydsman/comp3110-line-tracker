@@ -16,7 +16,7 @@ Full evidence is in `docs/qa/nov27/`. PR #14 was approved and merged, and `main`
 
 ## Historical release decision — November 19 (superseded)
 
-On November 19, Mujtaba's available QA work was rerun against the verified Windows CI package from [Ali's workflow run](https://github.com/aydsman/comp3110-line-tracker/actions/runs/43065413938). The downloaded Actions artifact SHA-256 matched GitHub's published digest. Package metadata identifies clean CI test-merge commit `8abe07f2b1759c585fe484b1277b87745aeabfe7`, whose parents are development `c8664a89cf378c01d0dadb3c33c711d9621e132f` and Ali's feature branch `2cab3a9ce64a02a1119653ba4c9aa6578d111222`. This is explicitly a feature-branch test package, not a nominated final integrated release.
+On November 19, I reran my available QA work against the verified Windows CI package from [Ali's workflow run](https://github.com/aydsman/comp3110-line-tracker/actions/runs/43065413938). The downloaded Actions artifact SHA-256 matched GitHub's published digest. Package metadata identifies clean CI test-merge commit `8abe07f2b1759c585fe484b1277b87745aeabfe7`, whose parents are development `c8664a89cf378c01d0dadb3c33c711d9621e132f` and Ali's feature branch `2cab3a9ce64a02a1119653ba4c9aa6578d111222`. This is explicitly a feature-branch test package, not a nominated final integrated release.
 
 Fresh results, using the package's included Temurin Java 17.0.21+9 runtime:
 
@@ -34,7 +34,7 @@ The full fresh evidence is in `docs/qa/nov19/`, including package provenance, CL
 1. Ali supplies the nominated integrated release-candidate commit and Windows package, with GUI/backend/export features and chosen resource profile identified. GitHub had no releases and development/main still pointed to the planning scaffold when checked today.
 2. Ayden independently reviews the remaining 20 real-file mappings and the new split fixture and confirms composite split/merge and duplicate-line conventions. The first five real source reviews remain credited to their actual reviewed revision. No approval is inferred from validation or test scores.
 3. The team completes required dependency integration, approvals and CI. QA PRs #2, #3 and #11 were still draft and blocked, with no check runs on their heads when checked.
-4. Mujtaba checks actual final GUI/CLI equivalence, final exports/file errors/splits, and reruns the matrix if the nominated release differs from the tested build. Historical bug-tracing acceptance, if required, also needs a testable team handoff.
+4. I check actual final GUI/CLI equivalence, final exports/file errors/splits, and rerun the matrix if the nominated release differs from the tested build. Historical bug-tracing acceptance, if required, also needs a testable team handoff.
 
 The required written blocker status was [posted to Mujtaba's Task 4 card](https://trello.com/c/V5fRlOGk/16-task-4-run-final-regression-and-audit-evaluation-results-mujtaba#comment-6affd31dca0805f5ceba1f8b) before its November 19 11:59 PM deadline. Ali and Ayden were tagged there for the release and review handoffs. Keep final release sign-off pending; no teammate implementation branch was changed. Recheck final fixes before submission.
 
@@ -49,7 +49,7 @@ This is QA evidence for feature branches, not final release sign-off. No teammat
 | Ayden split backend | `211a804efea0f360be99148148ae963c4c5fbc5c` | Clean Maven verify: 25 tests pass |
 | Ali integration / exports | `2cab3a9ce64a02a1119653ba4c9aa6578d111222` | Clean Maven verify: 47 unit tests pass, 1 symbolic-link test skipped because Windows disallowed link creation; all 10 packaged-JAR tests pass |
 | Aadi frontend | `d87d48d32327851a3232406810e612d157ccc468` | Clean Maven verify: 21 unit and 6 packaged-CLI tests pass |
-| Mujtaba Python evaluators | This branch | All 13 tests pass, including real advanced split CLI integration |
+| My Python evaluators | This branch | All 13 tests pass, including real advanced split CLI integration |
 | Integrated CLI regression audit | Ali revision above | All 69 checks pass |
 
 `audit_cli.py` runs baseline and advanced text/JSON comparisons on all 25 real cases and six fixtures, verifies identical pair sets, unmatched-line coverage and preserved inputs, and checks spaced-path export, refusal to overwrite an existing export or input, missing-file errors, invalid options/thresholds and the LCS guard. Evidence: `docs/qa/cli-regression-audit.json`. Run `python audit_cli.py --jar PATH_TO_INTEGRATION_JAR --code-revision 2cab3a9ce64a02a1119653ba4c9aa6578d111222 --output results/cli-audit.json` with a Java 17+ runtime, or supply `--java`.
@@ -67,6 +67,6 @@ Native runtime packaging has not been verified in this QA run: the installed JDK
 | Split limits cause misses | Advanced recovers 5/15 draft real split groups; all targets required for exact group accuracy. Synthetic pure split passes end-to-end. | Review annotations and distinguish unsupported edited/long splits from bugs |
 | Dataset review/integration incomplete | Five real pairs have recorded source review; 20 remain pending. PRs #2 and #3 are unmerged. | Actual independent review, dependency integration, CI and approvals |
 | Final GUI/release unavailable | Frontend and newer backend/exports remain separate branches. | Release candidate, actual GUI/CLI equivalence, exports/errors/splits and archive checks |
-| Historical bug-introducing-change feature | Course scope/acceptance remains a team/professor question. The evaluator defect above is a QA bug report, not implementation of historical bug tracing. | Ayden/Ali clarify implementation handoff; Mujtaba tests it if required |
+| Historical bug-introducing-change feature | Course scope/acceptance remains a team/professor question. The evaluator defect above is a QA bug report, not implementation of historical bug tracing. | Ayden/Ali clarify implementation handoff; I test it if required |
 
 Task 4 is due November 19. Keep it In progress with explicit blockers until the release candidate exists. Recheck any final fixes and numerical claims before Ali's November 20 submission. This record supplies the requested preliminary written blockers and does not mark Task 4 complete.
