@@ -2,7 +2,7 @@
 
 The source build requires Git and a full Temurin JDK 17.0.21+9. Creating and
 testing native archives also requires Python 3.12 or newer. Set `JAVA_HOME` to
-that JDK installation. Maven 3.9.9, build plugins, and OpenJFX 17.0.21 are pinned.
+that JDK installation. Maven 3.10.2, build plugins, and OpenJFX 17.0.21 are pinned.
 Maven verifies the wrapper distribution checksum and downloads dependencies on
 the first build. The finished archive includes Java, JavaFX, and the native
 JavaFX libraries; users do not need Python, Maven, or a separate Java installation.

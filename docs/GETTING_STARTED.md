@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Install Temurin JDK 17.0.21+9 (the CI version), Git, and an editor such as VS Code or IntelliJ. Set `JAVA_HOME` to the JDK directory. The Maven wrapper downloads Maven 3.9.9 and verifies its pinned checksum on first use; an internet connection is needed for the first build and dependency downloads. You do not need a separate Maven installation. Python 3.12 or newer is needed only to create/test native packages; the finished native packages need none of these development tools.
+Install Temurin JDK 17.0.21+9 (the CI version), Git, and an editor such as VS Code or IntelliJ. Set `JAVA_HOME` to the JDK directory. The Maven wrapper downloads Maven 3.10.2 and verifies its pinned checksum on first use; an internet connection is needed for the first build and dependency downloads. You do not need a separate Maven installation. Python 3.12 or newer is needed only to create/test native packages; the finished native packages need none of these development tools.
 
 ## Get the shared project
 
