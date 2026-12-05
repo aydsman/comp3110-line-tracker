@@ -60,7 +60,6 @@ def check_case(directory, canonical, case):
     old_source = canonical / case["old"]
     new_source = canonical / case["new"]
     for side, name in (("old", old_name), ("new", new_name)):
-        require(name == Path(case[side]).name, f"submitted {side} file {name!r} does not match {Path(case[side]).name!r}")
         submitted = directory / name
         require(submitted.is_file(), f"submitted {side} file {name!r} is missing")
         require(sha256(submitted) == sha256(canonical / case[side]), f"submitted {side} bytes differ from canonical source")

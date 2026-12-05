@@ -90,6 +90,16 @@ class SubmissionXmlTests(unittest.TestCase):
         result = self.check(root_attributes='old="sub/old.txt" new="new.txt"')
         self.assertIn("plain file name", result["problems"][0])
 
+    def test_renamed_source_files_with_identical_bytes_are_accepted(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        manifest, dataset = write_tree(root, root_attributes='old="base.py" new="head.py"')
+        submission = dataset / "demo"
+        (submission / "old.txt").rename(submission / "base.py")
+        (submission / "new.txt").rename(submission / "head.py")
+        result = check_collection(dataset, manifest)
+        self.assertEqual(result["problems"], [])
+        self.assertEqual(result["checked"][0]["labeled_old_lines"], 4)
+
     def test_missing_case_directory_is_reported(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         manifest, dataset = write_tree(root)

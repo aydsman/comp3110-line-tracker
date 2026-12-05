@@ -22,7 +22,7 @@ SETTINGS = {
     "max_split_fragments": 4,
 }
 MANIFESTS = ("datasets/new/manifest.json", "datasets/development/manifest.json")
-MINIMUM_EVALUATOR_TESTS = 31
+MINIMUM_EVALUATOR_TESTS = 32
 
 
 def digest(path):
