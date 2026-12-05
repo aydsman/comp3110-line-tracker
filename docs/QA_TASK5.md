@@ -28,6 +28,8 @@ An old line is correct only when its complete predicted target set equals its gr
 | New dataset | `datasets/new/manifest.json`, 25 real pairs (20 development, 5 reserved test) |
 | Fixtures | `datasets/development/manifest.json`, 7 synthetic cases |
 
+Settings were frozen before these runs and the reserved test partition was not used for tuning; it is reported separately from development.
+
 One rerun of the development-advanced set hit a transient 30-second timeout on `requests-auth` under local load. The failure was kept visible with its 315 labeled lines unscored, the case passed on retry, and the committed report is the complete rerun. This is the intended failure behavior, not a silent drop.
 
 ## Commands
