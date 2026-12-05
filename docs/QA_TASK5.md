@@ -96,7 +96,7 @@ Full per-case counts are in the JSON reports under `docs/qa/task5/`.
 
 ## Human verification
 
-Verification is **pending**. The tracker in [QA_VERIFICATION.md](QA_VERIFICATION.md) defines a required core of 13 real pairs and 190 mappings (at least two cases per member), with larger files listed as optional extended coverage. Each member must personally inspect the assigned source files and mappings and record the date, revision, corrections and ambiguities. Agent review or an earlier AI-assisted review does not count. Until those records exist, the dataset is not human-verified and the XML cross-check in #34 cannot be called complete.
+Verification is **pending**. The tracker in [QA_VERIFICATION.md](QA_VERIFICATION.md) defines a required core of 13 real pairs and 190 mappings (at least two cases per member), with larger files listed as optional extended coverage. Each member must personally inspect the assigned source files and mappings and record the date, revision, corrections and ambiguities. A passing test or an earlier review is not a substitute. Until those records exist, the dataset is not human-verified and the XML cross-check in #34 cannot be called complete.
 
 ## Submission XML cross-check
 

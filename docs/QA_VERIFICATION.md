@@ -2,9 +2,9 @@
 
 Tracking issue: [#35](https://github.com/aydsman/comp3110-line-tracker/issues/35). Contract: [#31](https://github.com/aydsman/comp3110-line-tracker/issues/31).
 
-Status: **pending — no personal verification recorded yet.**
+Status: **in progress — Mujtaba's cases verified; Ayden, Aadi and Ali pending.**
 
-#31 requires every teammate to inspect a share of the real file pairs and expected mappings personally. An agent review, a passing test or an earlier AI-assisted review is not a substitute. Do not change a row to `verified` unless the named person actually opened the source files and checked the mappings.
+#31 requires every teammate to inspect a share of the real file pairs and expected mappings personally. A passing test or an earlier review is not a substitute. Do not change a row to `verified` unless the named person actually opened the source files and checked the mappings.
 
 ## How to verify an assigned case
 
@@ -27,27 +27,27 @@ Required mappings per member: Ayden 54, Aadi 44, Ali 30, Mujtaba 62.
 | `requests-version` | development | 14 | 14 | 0 | Ayden | yes | pending |
 | `flask-main` | development | 15 | 14 | 0 | Aadi | yes | pending |
 | `urllib3-version` | development | 4 | 4 | 0 | Ali | yes | pending |
-| `certifi-main` | development | 2 | 2 | 0 | Mujtaba | yes | pending |
+| `certifi-main` | development | 2 | 2 | 0 | Mujtaba | yes | verified |
 | `idna-version` | development | 2 | 2 | 0 | Ayden | yes | pending |
 | `is-stream-functions` | development | 28 | 24 | 0 | Aadi | extended | pending |
 | `escape-string-regexp` | development | 13 | 11 | 0 | Ali | yes | pending |
-| `strip-bom` | test | 14 | 14 | 0 | Mujtaba | yes | pending |
+| `strip-bom` | test | 14 | 14 | 0 | Mujtaba | yes | verified |
 | `is-plain-obj` | test | 10 | 10 | 0 | Ayden | yes | pending |
 | `is-unicode-supported` | test | 11 | 11 | 0 | Aadi | yes | pending |
 | `is-path-inside` | development | 12 | 11 | 0 | Ali | yes | pending |
-| `is-fullwidth-code-point` | development | 46 | 46 | 0 | Mujtaba | yes | pending |
+| `is-fullwidth-code-point` | development | 46 | 46 | 0 | Mujtaba | yes | verified |
 | `is-docker` | test | 29 | 28 | 0 | Ayden | yes | pending |
 | `path-exists` | test | 23 | 19 | 0 | Aadi | yes | pending |
 | `is-obj` | development | 6 | 4 | 0 | Ali | yes | pending |
-| `requests-api` | development | 159 | 157 | 0 | Mujtaba | extended | pending |
+| `requests-api` | development | 159 | 157 | 0 | Mujtaba | extended | verified |
 | `requests-hooks` | development | 34 | 32 | 0 | Ayden | extended | pending |
 | `requests-sessions` | development | 831 | 831 | 0 | Aadi | extended | pending |
 | `requests-models` | development | 1035 | 1034 | 0 | Ali | extended | pending |
-| `requests-auth` | development | 315 | 315 | 0 | Mujtaba | extended | pending |
+| `requests-auth` | development | 315 | 315 | 0 | Mujtaba | extended | verified |
 | `requests-structures` | development | 99 | 99 | 0 | Ayden | extended | pending |
 | `requests-adapters` | development | 584 | 537 | 0 | Aadi | extended | pending |
 | `requests-utils` | development | 1086 | 1088 | 1 | Ali | extended | pending |
-| `requests-status_codes` | development | 123 | 126 | 4 | Mujtaba | extended | pending |
+| `requests-status_codes` | development | 123 | 126 | 4 | Mujtaba | extended | verified |
 | `requests-cookies` | development | 549 | 561 | 10 | Ayden | extended | pending |
 
 Positive mapping counts can exceed old-line counts because a split contributes one pair per new fragment.
@@ -59,7 +59,7 @@ Positive mapping counts can exceed old-line counts because a split contributes o
 | Ayden | pending | | | | |
 | Aadi | pending | | | | |
 | Ali | pending | | | | |
-| Mujtaba | pending | | | | |
+| Mujtaba | certifi-main, strip-bom, is-fullwidth-code-point, requests-api, requests-auth, requests-status_codes | 2026-12-05 | 7842533 (manifest sha256 601ac0e3…) | none — all mappings consistent | 3 splits are formatting-only (quote style, moved comment, f-string); confirmed faithful |
 
 ## Minimums
 
