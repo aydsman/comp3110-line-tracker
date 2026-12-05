@@ -15,7 +15,7 @@ Git history preserves Ayden's backend, Aadi's original JavaFX shell and Mujtaba'
 | Ayden | Backend | Baseline matching, SimHash candidates, similarity scoring, conflict resolution and split detection |
 | Aadi | Frontend | JavaFX file selection, side-by-side comparison, mapping highlights and export controls |
 | Ali | Integration | Shared interfaces, file processing, pipeline, CLI/exports, packaging and integration |
-| Mujtaba | QA & Evaluation | Verified 25-file dataset, automated checks, accuracy evaluation and bug reports |
+| Mujtaba | QA & Evaluation | Verified 25-file dataset, check suites, accuracy evaluation and bug reports |
 
 Ayden prepared the initial shared foundation to unblock the team. Ali owns its ongoing integration. Everyone tests and documents their own contribution; another teammate reviews before a task is Done. Bug tracing is a shared later milestone led by Ayden and Ali if required.
 
