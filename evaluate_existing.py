@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from evaluate_dataset import (aggregate, labeled_summary, pair_metrics, parse_pairs,
-                              sha256, write_report)
+                              reconcile, sha256, write_report)
 from validate_dataset import require, source_lines
 
 
@@ -144,8 +144,13 @@ def main(argv=None):
             'failed_labeled_old_lines':failed_labeled,'failed_positive_expected_pairs':failed_positive,
             **{'checked_'+key:value for key,value in checked_summary.items()},
             'checked_reference_micro':aggregate(checked)['micro_over_successful_cases'],'cases':results}
+    reconcile(report)
     if report['labeled_old_lines']:
-        print(f"Primary labeled-old-line accuracy: {report['correct_labeled_old_lines']}/{report['labeled_old_lines']} = {report['labeled_line_accuracy']:.2%}")
+        print(f"Primary labeled-old-line accuracy: total {report['labeled_old_lines']}, "
+              f"correct {report['correct_labeled_old_lines']}, incorrect {report['incorrect_labeled_old_lines']}, "
+              f"accuracy {report['labeled_line_accuracy']:.2%}")
+    else:
+        print("Primary labeled-old-line accuracy: total 0 (no labeled old lines)")
     print(f"Positive mapping pairs (supplementary): expected {report['positive_expected_pairs']}, predicted {report['positive_predicted_pairs']}")
     if failed_labeled:
         print(f"Unscored labeled old lines in failed cases: {failed_labeled}")

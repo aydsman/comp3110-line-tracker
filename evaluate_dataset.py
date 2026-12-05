@@ -53,9 +53,24 @@ def labeled_summary(cases):
     """Pool the primary metric over the cases that carry labeled old lines."""
     total = sum(case.get("labeled_old_lines", 0) or 0 for case in cases)
     correct = sum(case.get("correct_labeled_old_lines", 0) or 0 for case in cases)
-    return {"labeled_old_lines": total, "correct_labeled_old_lines": correct,
-            "incorrect_labeled_old_lines": total - correct,
-            "labeled_line_accuracy": correct / total if total else None}
+    return reconcile({"labeled_old_lines": total, "correct_labeled_old_lines": correct,
+                      "incorrect_labeled_old_lines": total - correct,
+                      "labeled_line_accuracy": correct / total if total else None})
+
+
+def reconcile(summary):
+    """Recompute the primary accuracy from recorded counts so displayed totals cannot drift."""
+    total = summary.get("labeled_old_lines")
+    correct = summary.get("correct_labeled_old_lines")
+    if total is None or correct is None:
+        return summary
+    require(total >= 0 and correct >= 0 and correct <= total, "Labeled counts are out of range")
+    require(summary.get("incorrect_labeled_old_lines", total - correct) == total - correct,
+            "Incorrect labeled total must equal total minus correct")
+    accuracy = correct / total if total else None
+    require(summary.get("labeled_line_accuracy") == accuracy,
+            "Labeled accuracy must match the recorded counts")
+    return summary
 
 
 def parse_pairs(output, old_count, new_count):
@@ -156,7 +171,7 @@ def aggregate(cases):
     labelled_correct = sum(case.get("correct_labeled_old_lines", 0) for case in successful)
     failed_labeled = sum(case.get("labeled_old_lines", 0) or 0 for case in failed)
     failed_positive = sum(case.get("positive_expected_pairs", 0) or 0 for case in failed)
-    return {"successful_cases": len(successful), "failed_cases": len(failed),
+    return reconcile({"successful_cases": len(successful), "failed_cases": len(failed),
             "empty_expected_pair_cases": sum(case["expected_pairs"] == 0 for case in successful),
             "micro_over_successful_cases": scores,
             "labeled_old_lines": labelled_total,
@@ -170,7 +185,7 @@ def aggregate(cases):
             "expected_split_groups": split_total, "correct_split_groups": split_correct,
             "split_group_exact_accuracy": split_correct / split_total if split_total else None,
             "unmatched_classification_accuracy": line_correct / line_total if line_total else (1.0 if successful else None),
-            "total_elapsed_ms_including_jvm_startup": sum(case.get("elapsed_ms_including_jvm_startup", 0) for case in successful)}
+            "total_elapsed_ms_including_jvm_startup": sum(case.get("elapsed_ms_including_jvm_startup", 0) for case in successful)})
 
 
 def write_report(path, report):
@@ -271,8 +286,12 @@ def main(argv=None):
             **aggregate(results), "cases": results,
         }
         if report["labeled_old_lines"]:
-            print(f"Primary labeled-old-line accuracy: {report['correct_labeled_old_lines']}/{report['labeled_old_lines']} "
-                  f"= {report['labeled_line_accuracy']:.2%}")
+            print(f"Primary labeled-old-line accuracy: total {report['labeled_old_lines']}, "
+                  f"correct {report['correct_labeled_old_lines']}, "
+                  f"incorrect {report['incorrect_labeled_old_lines']}, "
+                  f"accuracy {report['labeled_line_accuracy']:.2%}")
+        else:
+            print("Primary labeled-old-line accuracy: total 0 (no labeled old lines)")
         print(f"Positive mapping pairs (supplementary): expected {report['positive_expected_pairs']}, "
               f"predicted {report['positive_predicted_pairs']}")
         if report["failed_cases"]:

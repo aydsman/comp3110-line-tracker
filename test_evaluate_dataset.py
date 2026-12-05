@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evaluate_dataset import aggregate, labeled_summary, main, pair_metrics, parse_pairs, score_case
+from evaluate_dataset import aggregate, labeled_summary, main, pair_metrics, parse_pairs, reconcile, score_case
 from validate_dataset import source_lines
 
 
@@ -133,6 +133,20 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual((pooled["labeled_old_lines"], pooled["correct_labeled_old_lines"],
                           pooled["incorrect_labeled_old_lines"]), (5, 4, 1))
         self.assertAlmostEqual(pooled["labeled_line_accuracy"], 0.8)
+
+    def test_reconcile_recomputes_accuracy_and_rejects_drift(self):
+        summary = {"labeled_old_lines": 4, "correct_labeled_old_lines": 3,
+                   "incorrect_labeled_old_lines": 1, "labeled_line_accuracy": 0.75}
+        self.assertIs(reconcile(summary), summary)
+        self.assertIsNone(reconcile({"labeled_old_lines": 0, "correct_labeled_old_lines": 0,
+                                     "incorrect_labeled_old_lines": 0,
+                                     "labeled_line_accuracy": None})["labeled_line_accuracy"])
+        with self.assertRaises(ValueError):
+            reconcile({**summary, "incorrect_labeled_old_lines": 0})
+        with self.assertRaises(ValueError):
+            reconcile({**summary, "labeled_line_accuracy": 0.5})
+        with self.assertRaises(ValueError):
+            reconcile({**summary, "correct_labeled_old_lines": 5})
 
     def test_no_split_is_not_reported_as_perfect_split_accuracy(self):
         result = score_case({"matches": [], "deleted": [], "added": []}, set(), 0, 0)

@@ -28,6 +28,8 @@ An old line is correct only when its complete predicted target set equals its gr
 | New dataset | `datasets/new/manifest.json`, 25 real pairs (20 development, 5 reserved test) |
 | Fixtures | `datasets/development/manifest.json`, 7 synthetic cases |
 
+One rerun of the development-advanced set hit a transient 30-second timeout on `requests-auth` under local load. The failure was kept visible with its 315 labeled lines unscored, the case passed on retry, and the committed report is the complete rerun. This is the intended failure behavior, not a silent drop.
+
 ## Commands
 
 ```text
@@ -94,9 +96,23 @@ Full per-case counts are in the JSON reports under `docs/qa/task5/`.
 
 Verification is **pending**. The tracker in [QA_VERIFICATION.md](QA_VERIFICATION.md) assigns every real case to one of the four members. Each member must personally inspect the assigned source files and mappings and record the date, revision, corrections and ambiguities. Agent review or an earlier AI-assisted review does not count. Until those records exist, the dataset is not human-verified and the XML cross-check in #34 cannot be called complete.
 
+## Submission XML cross-check
+
+QA owns an independent check that never edits the submission or the canonical labels:
+
+```text
+python validate_submission_xml.py dataset --manifest datasets/new/manifest.json
+```
+
+It reads `dataset/<case-id>/expected.xml`, enforces the #31 schema (one-based values, `new=-1` only on its own row, no duplicate pairs, plain file names, in-range lines), compares source bytes by hash, and requires every labeled old line's complete target set to match the canonical JSON, including splits and deletions. Extra or missing case directories are reported. It is ready now; the `dataset/` tree does not exist until #34 merges. The cross-check stays pending until then.
+
+## Display check
+
+The integrated CLI and desktop must show every old line in ascending order with its new target(s) or `-1`. This was checked for the pre-integration binary only through the pair output; the table/desktop check depends on #32 and #33 and is recorded here once those merge.
+
 ## Remaining work in #35
 
 - Rerun all tables against the integrated revision after #32, #33 and #34 merge.
-- Cross-check `dataset/**/expected.xml` against the verified canonical labels, including `-1` deletions and split targets.
+- Cross-check `dataset/**/expected.xml` against the verified canonical labels with `validate_submission_xml.py`, including `-1` deletions and split targets.
 - Verify the integrated CLI and desktop show every old line, including `-1`.
 - Collect the four personal verification records and update the tracker.
