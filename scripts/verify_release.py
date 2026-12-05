@@ -22,6 +22,7 @@ SETTINGS = {
     "max_split_fragments": 4,
 }
 MANIFESTS = ("datasets/new/manifest.json", "datasets/development/manifest.json")
+MINIMUM_EVALUATOR_TESTS = 32
 
 
 def digest(path):
@@ -40,7 +41,8 @@ def prepare_output(root, output):
 def snapshot(root, jar, archive):
     paths = {jar, Path(__file__).resolve()}
     for name in ("evaluate_dataset.py", "evaluate_existing.py", "validate_dataset.py",
-                 "audit_cli.py", "test_evaluate_dataset.py", "test_evaluate_existing.py"):
+                 "validate_submission_xml.py", "audit_cli.py", "test_evaluate_dataset.py",
+                 "test_evaluate_existing.py", "test_validate_submission_xml.py"):
         paths.add(root / name)
     counts = []
     for relative in MANIFESTS:
@@ -68,7 +70,8 @@ def steps(root, jar, java, revision, output, archive):
     common = ["--jar", str(jar), "--java", str(java), "--code-revision", revision]
     tasks = [
         {"name": "evaluator-tests", "kind": "tests", "command":
-         [sys.executable, "-m", "unittest", "-v", "test_evaluate_dataset", "test_evaluate_existing"]},
+         [sys.executable, "-m", "unittest", "-v", "test_evaluate_dataset", "test_evaluate_existing",
+          "test_validate_submission_xml"]},
         {"name": "dataset-validation", "kind": "validation", "command":
          [sys.executable, "validate_dataset.py"]},
         {"name": "cli-audit", "kind": "audit", "command":
@@ -130,8 +133,9 @@ def assess(task, returncode, stdout, stderr):
     if returncode != 0:
         raise ValueError(f"Command exited {returncode}")
     if kind == "tests":
-        if not re.search(r"\bRan 13 tests? in ", stderr + stdout) or "skipped=" in stderr + stdout:
-            raise ValueError("Expected all 13 evaluator tests to run without skips")
+        match = re.search(r"\bRan (\d+) tests? in ", stderr + stdout)
+        if not match or int(match.group(1)) < MINIMUM_EVALUATOR_TESTS or "skipped=" in stderr + stdout:
+            raise ValueError(f"Expected at least {MINIMUM_EVALUATOR_TESTS} evaluator tests to run without skips")
     elif kind == "validation":
         if "Validated 32 cases." not in stdout:
             raise ValueError("Expected 32 structurally validated cases")
