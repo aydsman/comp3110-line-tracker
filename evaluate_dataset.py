@@ -38,6 +38,26 @@ def pair_metrics(expected, predicted):
     return metrics_from_counts(len(expected), len(predicted), len(expected & predicted))
 
 
+def expected_targets(expected):
+    """Map each labeled old line to its complete target set; empty means unmatched (-1)."""
+    targets = {}
+    for group in expected["matches"]:
+        for old in group["old_lines"]:
+            targets.setdefault(old, set()).update(group["new_lines"])
+    for old in expected["deleted"]:
+        targets[old] = set()
+    return targets
+
+
+def labeled_summary(cases):
+    """Pool the primary metric over the cases that carry labeled old lines."""
+    total = sum(case.get("labeled_old_lines", 0) or 0 for case in cases)
+    correct = sum(case.get("correct_labeled_old_lines", 0) or 0 for case in cases)
+    return {"labeled_old_lines": total, "correct_labeled_old_lines": correct,
+            "incorrect_labeled_old_lines": total - correct,
+            "labeled_line_accuracy": correct / total if total else None}
+
+
 def parse_pairs(output, old_count, new_count):
     pairs = set()
     new_owners = {}
@@ -72,12 +92,22 @@ def score_case(expected, predicted, old_count, new_count):
         targets_by_old.get(group["old_lines"][0], set()) == set(group["new_lines"])
         for group in splits
     )
+    labelled_targets = expected_targets(expected)
+    correct_lines = sum(targets_by_old.get(old, set()) == wanted
+                        for old, wanted in labelled_targets.items())
+    labelled_total = len(labelled_targets)
     return {
         **pair_metrics(gold, predicted),
         "missing_pairs": sorted(gold - predicted),
         "unexpected_pairs": sorted(predicted - gold),
         "predicted_pairs_detail": sorted(predicted),
         "predicted_deleted": sorted(deleted), "predicted_added": sorted(added),
+        "labeled_old_lines": labelled_total,
+        "correct_labeled_old_lines": correct_lines,
+        "incorrect_labeled_old_lines": labelled_total - correct_lines,
+        "labeled_line_accuracy": correct_lines / labelled_total if labelled_total else None,
+        "positive_expected_pairs": len(gold),
+        "positive_predicted_pairs": len(predicted),
         "expected_split_groups": len(splits), "correct_split_groups": correct_splits,
         "split_group_exact_accuracy": correct_splits / len(splits) if splits else None,
         "unmatched_classification_correct": old_count + new_count - unmatched_errors,
@@ -113,6 +143,7 @@ def evaluate_case(manifest_path, case, command, timeout, advanced=False):
 
 def aggregate(cases):
     successful = [case for case in cases if case["status"] == "ok"]
+    failed = [case for case in cases if case["status"] != "ok"]
     expected_total = sum(case["expected_pairs"] for case in successful)
     predicted_total = sum(case["predicted_pairs"] for case in successful)
     correct = sum(case["true_positives"] for case in successful)
@@ -121,9 +152,21 @@ def aggregate(cases):
     split_correct = sum(case.get("correct_split_groups", 0) for case in successful)
     line_total = sum(case.get("unmatched_classification_total", 0) for case in successful)
     line_correct = sum(case.get("unmatched_classification_correct", 0) for case in successful)
-    return {"successful_cases": len(successful), "failed_cases": len(cases) - len(successful),
+    labelled_total = sum(case.get("labeled_old_lines", 0) for case in successful)
+    labelled_correct = sum(case.get("correct_labeled_old_lines", 0) for case in successful)
+    failed_labeled = sum(case.get("labeled_old_lines", 0) or 0 for case in failed)
+    failed_positive = sum(case.get("positive_expected_pairs", 0) or 0 for case in failed)
+    return {"successful_cases": len(successful), "failed_cases": len(failed),
             "empty_expected_pair_cases": sum(case["expected_pairs"] == 0 for case in successful),
             "micro_over_successful_cases": scores,
+            "labeled_old_lines": labelled_total,
+            "correct_labeled_old_lines": labelled_correct,
+            "incorrect_labeled_old_lines": labelled_total - labelled_correct,
+            "labeled_line_accuracy": labelled_correct / labelled_total if labelled_total else None,
+            "positive_expected_pairs": expected_total,
+            "positive_predicted_pairs": predicted_total,
+            "failed_labeled_old_lines": failed_labeled,
+            "failed_positive_expected_pairs": failed_positive,
             "expected_split_groups": split_total, "correct_split_groups": split_correct,
             "split_group_exact_accuracy": split_correct / split_total if split_total else None,
             "unmatched_classification_accuracy": line_correct / line_total if line_total else (1.0 if successful else None),
@@ -188,8 +231,23 @@ def main(argv=None):
                 entry.update(evaluate_case(manifest_path, case, [args.java, "-jar", str(jar)], args.timeout, args.advanced))
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 entry.update(status="error", error=str(error))
+                try:
+                    expected = json.loads((manifest_path.parent / case["expected"]).read_text(encoding="utf-8"))
+                    targets = expected_targets(expected)
+                    entry["labeled_old_lines"] = len(targets)
+                    entry["positive_expected_pairs"] = sum(len(values) for values in targets.values())
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
             results.append(entry)
-            print(f"{case['id']}: " + (f"{entry['true_positives']}/{entry['expected_pairs']} correct, F1 {entry['f1']:.3f}" if entry["status"] == "ok" else entry["error"]))
+            if entry["status"] == "ok":
+                total = entry["labeled_old_lines"]
+                if total:
+                    print(f"{case['id']}: {entry['correct_labeled_old_lines']}/{total} labeled old lines correct "
+                          f"({entry['labeled_line_accuracy']:.1%}); F1 {entry['f1']:.3f} (supplementary)")
+                else:
+                    print(f"{case['id']}: no labeled old lines; F1 {entry['f1']:.3f} (supplementary)")
+            else:
+                print(f"{case['id']}: {entry['error']}")
         report = {
             "schema_version": 1, "created_utc": datetime.now(timezone.utc).isoformat(),
             "complete": all(case["status"] == "ok" for case in results),
@@ -203,13 +261,22 @@ def main(argv=None):
             "command_template": [args.java, "-jar", str(jar), "map", "OLD", "NEW"] + (["--advanced"] if args.advanced else []),
             "matcher_mode": "advanced" if args.advanced else "baseline",
             "selected_split": args.split,
+            "primary_metric": "labeled_old_line_accuracy",
+            "metric_definition": "An old line is correct only when its complete predicted target set equals its ground-truth target set. An unmatched old line is compared as the empty set and displayed as -1; splits require every target. Total = labeled old lines, incorrect = total - correct. Positive mapping-pair counts and pair precision/recall/F1 are supplementary.",
             "limitations": ["Review status is recorded without granting approval.",
                             "Runtime includes JVM startup; one run per case.",
                             "Revision and settings are supplied by the caller; JAR checksum identifies the executed binary.",
-                            "Text output supplies pairs only; split structure and unmatched lines are inferred. Match-kind labels are not scored.",
-                            "Failed cases are excluded from pooled scores and make the run incomplete."],
+                            "The primary metric scores each labeled old line once; match-kind labels are not scored and unmatched lines are inferred from the absence of a positive pair.",
+                            "Failed cases are excluded from pooled scores, their labeled counts are reported separately, and the run is incomplete."],
             **aggregate(results), "cases": results,
         }
+        if report["labeled_old_lines"]:
+            print(f"Primary labeled-old-line accuracy: {report['correct_labeled_old_lines']}/{report['labeled_old_lines']} "
+                  f"= {report['labeled_line_accuracy']:.2%}")
+        print(f"Positive mapping pairs (supplementary): expected {report['positive_expected_pairs']}, "
+              f"predicted {report['positive_predicted_pairs']}")
+        if report["failed_cases"]:
+            print(f"Unscored labeled old lines in failed cases: {report['failed_labeled_old_lines']}")
         write_report(args.output, report)
         print(f"Saved {args.output}")
         return 0 if report["complete"] else 1

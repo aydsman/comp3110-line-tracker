@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evaluate_dataset import aggregate, main, pair_metrics, parse_pairs, score_case
+from evaluate_dataset import aggregate, labeled_summary, main, pair_metrics, parse_pairs, score_case
 from validate_dataset import source_lines
 
 
@@ -82,6 +82,57 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(partial["split_group_exact_accuracy"], 0)
         self.assertEqual(extra["split_group_exact_accuracy"], 0)
         self.assertEqual(partial["unmatched_classification_accuracy"], 0.75)
+        self.assertEqual((exact["labeled_old_lines"], exact["correct_labeled_old_lines"]), (1, 1))
+        self.assertEqual((partial["correct_labeled_old_lines"], extra["correct_labeled_old_lines"]), (0, 0))
+
+    def test_labeled_line_accuracy_counts_deletions_and_mismatches(self):
+        expected = {"matches": [{"old_lines": [1], "new_lines": [2], "kind": "modified"}],
+                    "deleted": [2], "added": []}
+        exact = score_case(expected, {(1, 2)}, 2, 2)
+        self.assertEqual((exact["labeled_old_lines"], exact["correct_labeled_old_lines"],
+                          exact["incorrect_labeled_old_lines"]), (2, 2, 0))
+        self.assertEqual(exact["labeled_line_accuracy"], 1)
+        missing = score_case(expected, set(), 2, 2)
+        self.assertEqual((missing["correct_labeled_old_lines"],
+                          missing["incorrect_labeled_old_lines"]), (1, 1))
+        self.assertEqual(missing["labeled_line_accuracy"], 0.5)
+        wrong = score_case(expected, {(1, 1)}, 2, 2)
+        self.assertEqual((wrong["correct_labeled_old_lines"],
+                          wrong["incorrect_labeled_old_lines"]), (1, 1))
+        self.assertEqual(wrong["labeled_line_accuracy"], 0.5)
+
+    def test_positive_pair_counts_are_separate_from_the_labeled_denominator(self):
+        expected = {"matches": [{"old_lines": [1], "new_lines": [1, 2], "kind": "split"}],
+                    "deleted": [], "added": []}
+        result = score_case(expected, {(1, 1), (1, 2)}, 1, 2)
+        self.assertEqual(result["labeled_old_lines"], 1)
+        self.assertEqual(result["positive_expected_pairs"], 2)
+        self.assertEqual(result["positive_predicted_pairs"], 2)
+
+    def test_zero_labeled_old_lines_has_no_accuracy(self):
+        result = score_case({"matches": [], "deleted": [], "added": [1]}, set(), 0, 1)
+        self.assertEqual(result["labeled_old_lines"], 0)
+        self.assertIsNone(result["labeled_line_accuracy"])
+        self.assertEqual(result["positive_expected_pairs"], 0)
+
+    def test_failed_cases_report_their_labeled_counts(self):
+        cases = [{"status": "ok", **pair_metrics({(1, 1)}, {(1, 1)}),
+                  "labeled_old_lines": 1, "correct_labeled_old_lines": 1,
+                  "positive_expected_pairs": 1},
+                 {"status": "error", "labeled_old_lines": 5, "positive_expected_pairs": 7}]
+        result = aggregate(cases)
+        self.assertEqual(result["labeled_old_lines"], 1)
+        self.assertEqual(result["correct_labeled_old_lines"], 1)
+        self.assertEqual(result["failed_labeled_old_lines"], 5)
+        self.assertEqual(result["failed_positive_expected_pairs"], 7)
+
+    def test_labeled_summary_pools_counts_and_handles_no_labels(self):
+        self.assertEqual(labeled_summary([])["labeled_line_accuracy"], None)
+        pooled = labeled_summary([{"labeled_old_lines": 2, "correct_labeled_old_lines": 1},
+                                  {"labeled_old_lines": 3, "correct_labeled_old_lines": 3}])
+        self.assertEqual((pooled["labeled_old_lines"], pooled["correct_labeled_old_lines"],
+                          pooled["incorrect_labeled_old_lines"]), (5, 4, 1))
+        self.assertAlmostEqual(pooled["labeled_line_accuracy"], 0.8)
 
     def test_no_split_is_not_reported_as_perfect_split_accuracy(self):
         result = score_case({"matches": [], "deleted": [], "added": []}, set(), 0, 0)

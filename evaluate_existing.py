@@ -12,7 +12,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from evaluate_dataset import aggregate, pair_metrics, parse_pairs, sha256, write_report
+from evaluate_dataset import (aggregate, labeled_summary, pair_metrics, parse_pairs,
+                              sha256, write_report)
 from validate_dataset import require, source_lines
 
 
@@ -61,9 +62,12 @@ def score_reference(labels, predicted):
             eliminate += 1
         else:
             change += 1
-    return {**pair_metrics(expected, scoped), 'labeled_old_lines': len(labels),
-            'correct_labeled_old_lines': correct, 'change': change, 'spurious': spurious,
-            'eliminate': eliminate, 'labeled_line_accuracy': correct / len(labels),
+    total = len(labels)
+    return {**pair_metrics(expected, scoped), 'labeled_old_lines': total,
+            'correct_labeled_old_lines': correct, 'incorrect_labeled_old_lines': total - correct,
+            'change': change, 'spurious': spurious,
+            'eliminate': eliminate, 'labeled_line_accuracy': correct / total if total else None,
+            'positive_expected_pairs': len(expected), 'positive_predicted_pairs': len(scoped),
             'missing_pairs': sorted(expected-scoped), 'unexpected_pairs': sorted(scoped-expected)}
 
 
@@ -89,6 +93,8 @@ def main(argv=None):
         require(bool(cases),'No Eclipse benchmark cases found')
         for case in cases:
             entry={key:value for key,value in case.items() if key!='labels'}
+            entry['labeled_old_lines']=len(case['labels'])
+            entry['positive_expected_pairs']=sum(len(values-{-1}) for values in case['labels'].values())
             try:
                 old=root/'old.java'; new=root/'new.java'
                 old.write_bytes(archive.read(case['old_member']))
@@ -110,8 +116,12 @@ def main(argv=None):
             results.append(entry)
             print(case['case_id'],entry['status'],entry.get('error',''),flush=True)
     successful=[case for case in results if case['status']=='ok']
+    failed=[case for case in results if case['status']!='ok']
     line_counts={key:sum(case[key] for case in successful) for key in ('labeled_old_lines','correct_labeled_old_lines','change','spurious','eliminate')}
+    failed_labeled=sum(case.get('labeled_old_lines',0) or 0 for case in failed)
+    failed_positive=sum(case.get('positive_expected_pairs',0) or 0 for case in failed)
     checked=[case for case in successful if case['reference_checked']]
+    checked_summary=labeled_summary(checked)
     pooled=aggregate(results)
     for key in ('expected_split_groups','correct_split_groups','split_group_exact_accuracy','unmatched_classification_accuracy'):
         pooled.pop(key,None)
@@ -120,15 +130,25 @@ def main(argv=None):
             'code_revision':args.code_revision,'mode':'advanced' if args.advanced else 'baseline',
             'java_version':(version.stderr+version.stdout).strip(),'python_version':platform.python_version(),'platform':platform.platform(),
             'settings':{'max_lcs_cells':args.max_lcs_cells or 4000000,'candidate_limit':15,'context_radius':4,'minimum_score':0.65,'max_split_fragments':4},
+            'primary_metric':'labeled_old_line_accuracy',
+            'metric_definition':'An old line is correct only when its complete predicted target set equals its ground-truth target set. An unmatched old line is compared as the empty set and displayed as -1; splits require every target. Only annotated old lines are scored for this sparse benchmark. Positive mapping-pair counts and pair precision/recall/F1 are supplementary.',
             'reference_scope':'Only labeled old lines in XML VERSION >= 2; version 1 is common original. NEW=-1 denotes deletion.',
             'limitations':['Archive and original sources remain local; redistribution permission unconfirmed.',
                            'DoubleCache references are marked CHECKED=FALSE in the supplied archive; reported separately.',
                            'Historical slide percentages use other tools/protocols and are not reproduced by these pair metrics.',
-                           'Memory guard is recorded in settings; failures stay visible and are excluded from successful-case scores. An increased guard changes resource allowance only, not similarity thresholds.',
+                           'Memory guard is recorded in settings; failures stay visible with their labeled counts and are excluded from successful-case scores. An increased guard changes resource allowance only, not similarity thresholds.',
                            'No tuning on this benchmark; no labels inferred for unannotated lines.'],
             'complete':len(successful)==len(results),**pooled,**line_counts,
+            'incorrect_labeled_old_lines':line_counts['labeled_old_lines']-line_counts['correct_labeled_old_lines'],
             'labeled_line_accuracy':line_counts['correct_labeled_old_lines']/line_counts['labeled_old_lines'] if line_counts['labeled_old_lines'] else None,
+            'failed_labeled_old_lines':failed_labeled,'failed_positive_expected_pairs':failed_positive,
+            **{'checked_'+key:value for key,value in checked_summary.items()},
             'checked_reference_micro':aggregate(checked)['micro_over_successful_cases'],'cases':results}
+    if report['labeled_old_lines']:
+        print(f"Primary labeled-old-line accuracy: {report['correct_labeled_old_lines']}/{report['labeled_old_lines']} = {report['labeled_line_accuracy']:.2%}")
+    print(f"Positive mapping pairs (supplementary): expected {report['positive_expected_pairs']}, predicted {report['positive_predicted_pairs']}")
+    if failed_labeled:
+        print(f"Unscored labeled old lines in failed cases: {failed_labeled}")
     write_report(args.output,report)
     print('Saved',args.output)
     return 0 if report['complete'] else 1
