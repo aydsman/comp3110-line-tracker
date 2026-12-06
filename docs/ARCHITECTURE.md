@@ -78,7 +78,9 @@ The loaded-source overload checks source/config arguments before invoking the ma
 
 `JsonMappingFormatter.format` emits schema version 1, preserves match groups and finite similarity scores, and includes sorted unmatched arrays and all four requested config fields. It sorts copies without mutating the result, uses locale-independent enum names/numbers, and terminates pretty JSON with LF. It serializes only model numbers and fixed names, without adding a JSON dependency or embedding source paths/text. Both formatters expect a pipeline-validated result. See [EXPORT_FORMAT.md](EXPORT_FORMAT.md) for exact fields and the difference between predictions and gold annotations.
 
-The CLI accepts options after `OLD NEW` in any order, with each option at most once. `--format text|json` selects the shared formatter. `--output FILE` writes UTF-8 to a new file and refuses an existing destination, leaving stdout empty. `--max-lcs-cells` applies to both modes; `--candidate-limit`, `--context-radius` and `--minimum-score` require `--advanced`. Unknown, missing, duplicate or invalid options fail as usage errors. File exports and diagnostics do not alter matcher results.
+For a complete mapping display, `TableMappingFormatter.rows(result)` projects the same validated result into immutable old/new rows. An unmatched old line is represented by `-1`, and split groups expand into one row per new fragment. The GUI can keep the match groups for highlighting and read new-only lines separately from the result. No source or legacy export API changes are required.
+
+The CLI accepts options after `OLD NEW` in any order, with each option at most once. `--format text|json|table` selects the shared formatter. `--output FILE` writes UTF-8 to a new file and refuses an existing destination, leaving stdout empty. `--max-lcs-cells` applies to both modes; `--candidate-limit`, `--context-radius` and `--minimum-score` require `--advanced`. Unknown, missing, duplicate or invalid options fail as usage errors. File exports and diagnostics do not alter matcher results.
 
 ## Baseline and normalization
 
