@@ -110,7 +110,14 @@ It reads `dataset/<case-id>/expected.xml`, enforces the #31 schema (one-based va
 
 ## Display check
 
-The integrated CLI and desktop must show every old line in ascending order with its new target(s) or `-1`. This was checked for the pre-integration binary only through the pair output; the table/desktop check depends on #32 and #33 and is recorded here once those merge.
+The integrated CLI and desktop must show every old line in ascending order with its new target(s) or `-1`.
+
+Pre-merge spot check of #32's CLI table (PR #40, head `8bdf7d69cb40`) against the committed fixtures:
+
+- `datasets/development/insert-delete`: baseline `--format table` prints `1 → 2`, `2 → -1`, `3 → 3`, matching `expected.json` (old 2 deleted; new 1 and 4 added).
+- `datasets/development/split-wrap`: advanced `--format table` prints `1 → 1`, `1 → 2`, `2 → 3`, so the split repeats the old line and does not also appear deleted.
+
+This is a branch-level check only. The final integrated CLI and desktop check stays pending until #32 and #33 merge, and is recorded here against the integrated revision.
 
 ## Remaining work in #35
 
