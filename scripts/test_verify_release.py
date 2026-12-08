@@ -76,9 +76,12 @@ class ReleaseVerificationTests(unittest.TestCase):
                 release.assess({"kind": "evaluation", "report": str(path), "expected_cases": 20}, 0, "", "")
 
     def test_real_java_test_cannot_be_skipped(self):
-        self.assertEqual("pass", release.assess({"kind": "tests"}, 0, "", "Ran 13 tests in 1.1s\nOK\n"))
+        minimum = release.MINIMUM_EVALUATOR_TESTS
+        self.assertEqual("pass", release.assess({"kind": "tests"}, 0, "", f"Ran {minimum} tests in 1.1s\nOK\n"))
         with self.assertRaises(ValueError):
-            release.assess({"kind": "tests"}, 0, "", "Ran 13 tests in 1.1s\nOK (skipped=1)\n")
+            release.assess({"kind": "tests"}, 0, "", f"Ran {minimum} tests in 1.1s\nOK (skipped=1)\n")
+        with self.assertRaises(ValueError):
+            release.assess({"kind": "tests"}, 0, "", f"Ran {minimum - 1} tests in 1.1s\nOK\n")
 
     def test_reported_defaults_must_match_actual_json(self):
         actual = {key: value for key, value in release.SETTINGS.items() if key != "max_split_fragments"}
