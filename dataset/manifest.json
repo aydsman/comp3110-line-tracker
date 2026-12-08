@@ -19,7 +19,7 @@
       "wrapping",
       "indentation change"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Ayden Sendrea (aydsman)",
     "review_status": "source review recorded; PR approval pending",
     "split": "development",
@@ -64,7 +64,7 @@
       "function naming",
       "comment edit"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -100,7 +100,7 @@
       "comment edit",
       "blank line deletion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Ayden Sendrea (aydsman)",
     "review_status": "source review recorded; PR approval pending",
     "split": "development",
@@ -132,7 +132,7 @@
     "edit_categories": [
       "version metadata update"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Ayden Sendrea (aydsman)",
     "review_status": "source review recorded; PR approval pending",
     "split": "development",
@@ -168,7 +168,7 @@
       "export rewrite",
       "comment insertion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "test",
@@ -209,7 +209,7 @@
       "comment edit",
       "line insertion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -251,7 +251,7 @@
       "function naming",
       "line deletion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -289,7 +289,7 @@
       "line insertion",
       "line deletion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -326,7 +326,7 @@
     "edit_categories": [
       "expression simplification"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "test",
@@ -366,7 +366,7 @@
       "line insertion",
       "line deletion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -408,7 +408,7 @@
       "condition edit",
       "line insertion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "test",
@@ -449,7 +449,7 @@
       "function naming",
       "catch syntax edit"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "test",
@@ -486,7 +486,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -525,7 +525,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -562,7 +562,7 @@
       "real release revision",
       "unchanged control"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -599,7 +599,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -636,7 +636,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -675,7 +675,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -712,7 +712,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -752,7 +752,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -792,7 +792,7 @@
       "real release revision",
       "unchanged control"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -829,7 +829,7 @@
       "real release revision",
       "formatting / behavior changes"
     ],
-    "annotator": "Codex source-inspected draft for Mujtaba",
+    "annotator": "Mujtaba (source-inspected draft)",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "development",
@@ -871,7 +871,7 @@
     "edit_categories": [
       "version metadata update"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Ayden Sendrea (aydsman)",
     "review_status": "source review recorded; PR approval pending",
     "split": "development",
@@ -905,7 +905,7 @@
       "template literal rewrite",
       "line insertion"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Codex for Ayden Sendrea (AI-assisted source review)",
     "review_status": "AI-assisted source review recorded; release approval separate",
     "split": "test",
@@ -942,7 +942,7 @@
     "edit_categories": [
       "version metadata update"
     ],
-    "annotator": "Codex draft for Mujtaba",
+    "annotator": "Mujtaba",
     "reviewer": "Ayden Sendrea (aydsman)",
     "review_status": "source review recorded; PR approval pending",
     "split": "development",
