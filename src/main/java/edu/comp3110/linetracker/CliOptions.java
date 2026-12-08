@@ -6,12 +6,23 @@ import java.util.Set;
 
 /** Command-line settings, parsed completely before reading or writing files. */
 record CliOptions(
-    Path oldPath, Path newPath, boolean advanced, boolean json, Path output, MatchConfig config) {
+    Path oldPath,
+    Path newPath,
+    boolean advanced,
+    OutputFormat format,
+    Path output,
+    MatchConfig config) {
+  enum OutputFormat {
+    TEXT,
+    JSON,
+    TABLE
+  }
+
   static CliOptions parse(String[] args) {
     if (args.length < 3 || !args[0].equals("map"))
       throw new IllegalArgumentException("Expected map OLD NEW followed by options");
     boolean advanced = false;
-    boolean json = false;
+    OutputFormat format = OutputFormat.TEXT;
     Path output = null;
     long cells = MatchConfig.DEFAULT.maxLcsCells();
     int candidates = MatchConfig.DEFAULT.candidateLimit();
@@ -38,11 +49,15 @@ record CliOptions(
       String value = args[i];
       try {
         switch (option) {
-          case "--format" -> {
-            if (!value.equals("text") && !value.equals("json"))
-              throw new IllegalArgumentException("Format must be text or json");
-            json = value.equals("json");
-          }
+          case "--format" ->
+              format =
+                  switch (value) {
+                    case "text" -> OutputFormat.TEXT;
+                    case "json" -> OutputFormat.JSON;
+                    case "table" -> OutputFormat.TABLE;
+                    default ->
+                        throw new IllegalArgumentException("Format must be text, json, or table");
+                  };
           case "--output" -> output = Path.of(value);
           case "--max-lcs-cells" -> cells = Long.parseLong(value);
           case "--candidate-limit" -> candidates = Integer.parseInt(value);
@@ -63,7 +78,7 @@ record CliOptions(
         Path.of(args[1]),
         Path.of(args[2]),
         advanced,
-        json,
+        format,
         output,
         new MatchConfig(cells, candidates, radius, score));
   }
