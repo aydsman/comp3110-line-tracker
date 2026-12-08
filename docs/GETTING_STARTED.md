@@ -47,6 +47,21 @@ java -jar target/line-tracker.jar map datasets/development/insert-delete/old.txt
 
 `spotless:apply` fixes Java formatting. `verify` checks formatting first, runs JUnit tests, builds the runnable JAR and tests that executable through Failsafe. It fails rather than silently reformatting files. The example prints `1-2` and `3-3`; unmatched old/new line numbers go to standard error. Add `--advanced --format json` for advanced prediction groups, or `--output FILE` to create a new UTF-8 export. See [EXPORT_FORMAT.md](EXPORT_FORMAT.md).
 
+### Show a complete old-to-new mapping
+
+```sh
+java -jar target/line-tracker.jar map datasets/development/insert-delete/old.txt datasets/development/insert-delete/new.txt --format table
+```
+
+```text
+Old file line | New file line
+1             | 2
+2             | -1
+3             | 3
+```
+
+`-1` means the old line has no match. New-only lines stay on standard error, separate from the table. Add `--advanced` to recover edits, moves and splits; a split repeats its old line once per new fragment.
+
 ## Run the JavaFX comparison shell
 
 On a desktop with JDK 17, run `./mvnw javafx:run` (`.\mvnw.cmd javafx:run` on Windows). Choose the old and new UTF-8 files, choose Baseline or Advanced mode, and click **Compare**. The side-by-side panes show original text with one-based line numbers. Select a mapping to highlight all of its old/new lines, including every split fragment. Text/JSON exports use the shared CLI format and refuse existing files. Changing inputs or settings clears stale output. The explicit benchmark profile raises the memory guard to eight million cells without changing similarity thresholds.
