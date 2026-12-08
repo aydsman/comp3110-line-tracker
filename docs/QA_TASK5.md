@@ -2,7 +2,7 @@
 
 Tracking issue: [#35](https://github.com/aydsman/comp3110-line-tracker/issues/35). Coordination and metric contract: [#31](https://github.com/aydsman/comp3110-line-tracker/issues/31). This is evaluation evidence for the later report, not a report and not a course submission.
 
-Status: **implementation complete, final evidence pending integration**. The numbers below are a fresh run against `development` `be967fb` before the display, desktop and XML changes in #32, #33 and #34 merge. Rerun every affected table against the integrated revision before the report.
+Status: **implementation complete; final evidence rerun on integrated `development` `38cd2ba` after #32 and #34 merged**. The desktop `-1` label change is in PR #46 and still needs Ayden's review, so the desktop half of the display check is not yet verified on a merged revision. Human verification from Ayden, Aadi and Ali is still pending.
 
 ## Primary metric
 
@@ -20,25 +20,25 @@ An old line is correct only when its complete predicted target set equals its gr
 
 | Item | Value |
 | --- | --- |
-| Code revision | `be967fbde5962df005ef728d4e81eefadef732dd` (`development`) |
-| Package | `line-tracker-windows-x86_64-be967fbde596` |
-| JAR SHA-256 | `202b9d256b194b33fe1a15b9e350e37337a4933d5a3d4d951f826a4958a5926f` |
-| Java | bundled Eclipse Temurin `17.0.21+9` |
+| Code revision | `38cd2bae8d5cac42e96f8f639dd342c655cb4065` (`development`, after #32 and #34) |
+| Runner | `target/line-tracker.jar`, built from that revision |
+| JAR SHA-256 | `10000b487d3d31f39f138d0fdde8691f3c916a2bc02db84b1a4d92252e780144` |
+| Java | built with Temurin `21.0.8` targeting Java 17; evaluated with the bundled Temurin `17.0.21+9` runtime |
 | Private benchmark | `EvaluationDataset.zip`, SHA-256 `d29b174a6b381ebf0a86ecd44981224d0da8c57259e7279270132f1cb945e604` |
-| New dataset | `datasets/new/manifest.json`, 25 real pairs (20 development, 5 reserved test) |
+| New dataset | `datasets/new/manifest.json` plus the merged `dataset/` XML export, 25 real pairs (20 development, 5 reserved test) |
 | Fixtures | `datasets/development/manifest.json`, 7 synthetic cases |
 
 Settings were frozen before these runs and the reserved test partition was not used for tuning; it is reported separately from development.
 
-One rerun of the development-advanced set hit a transient 30-second timeout on `requests-auth` under local load. The failure was kept visible with its 315 labeled lines unscored, the case passed on retry, and the committed report is the complete rerun. This is the intended failure behavior, not a silent drop.
+All ten final runs completed without timeouts. The only failures are the two default 4m resource-guard cases described below; they stay visible as incomplete rather than being dropped.
 
 ## Commands
 
 ```text
 python evaluate_dataset.py datasets/new/manifest.json \
-  --jar <package>/app/line-tracker.jar \
-  --java <package>/runtime/bin/java.exe \
-  --code-revision be967fbde5962df005ef728d4e81eefadef732dd \
+  --jar target/line-tracker.jar \
+  --java <runtime>/bin/java.exe \
+  --code-revision 38cd2bae8d5cac42e96f8f639dd342c655cb4065 \
   --settings '{"max_lcs_cells":4000000}' \
   --split development --output docs/qa/task5/new-development-baseline.json
 ```
@@ -47,9 +47,9 @@ Add `--advanced` for the advanced matcher. Use `--split test` for the reserved p
 
 ```text
 python evaluate_existing.py <private>/EvaluationDataset.zip \
-  --jar <package>/app/line-tracker.jar \
-  --java <package>/runtime/bin/java.exe \
-  --code-revision be967fbde5962df005ef728d4e81eefadef732dd \
+  --jar target/line-tracker.jar \
+  --java <runtime>/bin/java.exe \
+  --code-revision 38cd2bae8d5cac42e96f8f639dd342c655cb4065 \
   --max-lcs-cells 8000000 --advanced \
   --output docs/qa/task5/existing-advanced-8m.json
 ```
@@ -96,7 +96,9 @@ Full per-case counts are in the JSON reports under `docs/qa/task5/`.
 
 ## Human verification
 
-Verification is **pending**. The tracker in [QA_VERIFICATION.md](QA_VERIFICATION.md) defines a required core of 13 real pairs and 190 mappings (at least two cases per member), with larger files listed as optional extended coverage. Each member must personally inspect the assigned source files and mappings and record the date, revision, corrections and ambiguities. A passing test or an earlier review is not a substitute. Until those records exist, the dataset is not human-verified and the XML cross-check in #34 cannot be called complete.
+Verification is **partially recorded**. The tracker in [QA_VERIFICATION.md](QA_VERIFICATION.md) defines a required core of 13 real pairs and 190 mappings (at least two cases per member), with larger files listed as optional extended coverage. Each member must personally inspect the assigned source files and mappings and record the date, revision, corrections and ambiguities. A passing test or an earlier review is not a substitute.
+
+Mujtaba has recorded six cases: `certifi-main`, `strip-bom`, `is-fullwidth-code-point`, `requests-api`, `requests-auth` and `requests-status_codes`. Those six cover 659 labeled old lines and 660 positive mappings, well above the five-pair / 50-mapping minimum on their own. Ayden, Aadi and Ali still have `pending` rows, so the dataset is not yet human-verified by all four members and #35 cannot close.
 
 ## Submission XML cross-check
 
@@ -106,22 +108,23 @@ QA owns an independent check that never edits the submission or the canonical la
 python validate_submission_xml.py dataset --manifest datasets/new/manifest.json
 ```
 
-It reads `dataset/<case-id>/expected.xml`, enforces the #31 schema (one-based values, `new=-1` only on its own row, no duplicate pairs, plain file names, in-range lines), compares source bytes by hash, and requires every labeled old line's complete target set to match the canonical JSON, including splits and deletions. Extra or missing case directories are reported. It is ready now; the `dataset/` tree does not exist until #34 merges. The cross-check stays pending until then.
+It reads `dataset/<case-id>/expected.xml`, enforces the #31 schema (one-based values, `new=-1` only on its own row, no duplicate pairs, plain file names, in-range lines), compares source bytes by hash, and requires every labeled old line's complete target set to match the canonical JSON, including splits and deletions. Extra or missing case directories are reported.
+
+Result on merged `development` `38cd2ba`: **PASS**. Checked 25 submission cases, 5,044 labeled old lines and 4,994 positive mappings; every canonical JSON target set matches. The structural validator also passed all 32 cases (25 real pairs plus 7 synthetic fixtures). This proves schema, bounds, byte integrity, and label equivalence; it does not by itself establish semantic correctness or teammate verification.
 
 ## Display check
 
 The integrated CLI and desktop must show every old line in ascending order with its new target(s) or `-1`.
 
-Pre-merge spot check of #32's CLI table (PR #40, head `8bdf7d69cb40`) against the committed fixtures:
+CLI on merged `development` `21458bc` and `38cd2ba`:
 
 - `datasets/development/insert-delete`: baseline `--format table` prints `1 → 2`, `2 → -1`, `3 → 3`, matching `expected.json` (old 2 deleted; new 1 and 4 added).
 - `datasets/development/split-wrap`: advanced `--format table` prints `1 → 1`, `1 → 2`, `2 → 3`, so the split repeats the old line and does not also appear deleted.
 
-This is a branch-level check only. The final integrated CLI and desktop check stays pending until #32 and #33 merge, and is recorded here against the integrated revision.
+Desktop on the merged revision: the list already shows every old line, source text, split groups, selection highlights and empty/error states. It rendered a deleted row with an em dash instead of the explicit `-1`; PR #46 changes that label and adds a real-window smoke assertion. Its GUI smoke run passes 84 checks locally, but the PR still needs Ayden's review and merge, so the desktop check is **not yet verified on a merged revision**.
 
 ## Remaining work in #35
 
-- Rerun all tables against the integrated revision after #32, #33 and #34 merge.
-- Cross-check `dataset/**/expected.xml` against the verified canonical labels with `validate_submission_xml.py`, including `-1` deletions and split targets.
-- Verify the integrated CLI and desktop show every old line, including `-1`.
-- Collect the four personal verification records and update the tracker.
+- Merge PR #46 after Ayden's review, then rerun the GUI smoke check on the merged revision and record the desktop result.
+- Collect the four personal verification records and update the tracker. Ayden, Aadi and Ali are still pending.
+- Request Ali's consolidated review of #35 after the merged display and verification records exist.

@@ -63,7 +63,8 @@ Positive mapping counts can exceed old-line counts because a split contributes o
 
 ## Minimums
 
+- Mujtaba's six recorded cases alone contain 659 labeled old lines and 660 positive mappings, so the five-pair / 50-mapping minimum is covered on paper. #31 still requires the other three members to record their own personal checks.
 - The required core set already provides 13 genuine changed-version pairs and 190 mappings, but the #31 minimum is only met once the four members record their personal checks.
 - Extended rows are optional coverage and are not needed to clear the minimum.
 - Real pairs, identical controls and synthetic fixtures stay visibly distinct.
-- The submission XML cross-check against these verified labels is part of #35 and depends on the `dataset/` export from #34.
+- The submission XML cross-check passed on merged `development` `38cd2ba`: 25 cases, 5,044 labeled old lines, 4,994 positive mappings, complete target sets match. That verifies schema and label equivalence, not the missing personal checks.
