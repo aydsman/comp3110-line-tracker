@@ -32,6 +32,19 @@ Settings were frozen before these runs and the reserved test partition was not u
 
 All ten final runs completed without timeouts. The only failures are the two default 4m resource-guard cases described below; they stay visible as incomplete rather than being dropped.
 
+## Fresh-clone check
+
+A clean `git clone` of `development` at `38cd2ba` was built and run with the documented commands:
+
+- `.\mvnw.cmd clean verify` exited 0.
+- `python -m unittest -q test_evaluate_dataset test_evaluate_existing test_validate_submission_xml` ran 32 tests: OK (1 skipped).
+- The CLI table example printed `1 → 2`, `2 → -1`, `3 → 3`.
+- `python validate_submission_xml.py dataset --manifest datasets/new/manifest.json` passed.
+- `python validate_dataset.py` validated 32 cases.
+- `python scripts/verify_release.py --jar target/line-tracker.jar --java <runtime>/bin/java.exe --code-revision 38cd2ba... --existing-zip <private>/EvaluationDataset.zip --output target/qa-evidence` exited 0. Every check passed; the two default 4m existing-data profiles were reported as `resource-limited`, matching the incomplete runs above.
+
+The clone used the public repository and the private benchmark from its local path; the benchmark archive was not copied into the repository.
+
 ## Commands
 
 ```text
