@@ -24,3 +24,9 @@ datasets/**/manifest.json text eol=lf
 scripts/legal/openjfx/* -text
 scripts/legal/openjfx/ADDITIONAL_LICENSE_INFO whitespace=-blank-at-eol
 scripts/legal/openjfx/provenance.json text eol=lf
+
+# Submission sources and notices are byte-for-byte copies of upstream inputs.
+dataset/**/old.txt -text
+dataset/**/new.txt -text
+dataset/**/LICENSE* -text
+dataset/idna-version/*.txt whitespace=-blank-at-eof
