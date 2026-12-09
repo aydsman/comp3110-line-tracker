@@ -66,7 +66,7 @@ Old file line | New file line
 
 On a desktop with JDK 17, run `./mvnw javafx:run` (`.\mvnw.cmd javafx:run` on Windows). Choose the old and new UTF-8 files, choose Baseline or Advanced mode, and click **Compare**. The side-by-side panes show original text with one-based line numbers. Select a mapping to highlight all of its old/new lines, including every split fragment. Text/JSON exports use the shared CLI format and refuse existing files. Changing inputs or settings clears stale output. The explicit benchmark profile raises the memory guard to eight million cells without changing similarity thresholds.
 
-For a quick check, choose `datasets/development/insert-delete/old.txt` and `datasets/development/insert-delete/new.txt`. Compare should show mappings `1 → 2` and `3 → 3`, one unmatched old line, and two unmatched new lines. Select `1 → 2` to highlight `alpha` on old line 1 and new line 2. Select a different mapping to move both highlights. Choosing a different file clears the previous comparison.
+For a quick check, choose `datasets/development/insert-delete/old.txt` and `datasets/development/insert-delete/new.txt`. Compare should show mappings `1 → 2` and `3 → 3`, one unmatched old line shown as `2 → -1`, and two unmatched new lines. Select `1 → 2` to highlight `alpha` on old line 1 and new line 2. Select a different mapping to move both highlights. Choosing a different file clears the previous comparison.
 
 ## Submit work for review
 

@@ -8,7 +8,7 @@
 
 Extract the package for your operating system and CPU. Launch `line-tracker-gui` on macOS/Linux or `line-tracker-gui.cmd` on Windows. Keep the runtime and app folders beside the launcher. For a source checkout, use the Maven JavaFX run command in [GETTING_STARTED.md](GETTING_STARTED.md).
 
-1. Choose `examples/insert-delete/old.txt` and `examples/insert-delete/new.txt` from the package. In baseline mode, compare them. The mappings are `1 → 2` and `3 → 3`; unmatched old line is 2 and unmatched new lines are 1 and 4. Select a mapping to highlight both corresponding lines.
+1. Choose `examples/insert-delete/old.txt` and `examples/insert-delete/new.txt` from the package. In baseline mode, compare them. The mappings are `1 → 2` and `3 → 3`; unmatched old line 2 is shown as `2 → -1`, and unmatched new lines are 1 and 4. Select a mapping to highlight both corresponding lines.
 2. For a split example, use `examples/split-wrap/old.txt` and `new.txt` from the package. Select advanced mode and compare. Old line 1 maps to new lines 1 and 2; old line 2 maps to new line 3. Select the split group and show that both new fragments highlight.
 3. Export text and JSON to new filenames. The text contains `1-1`, `1-2` and `2-3`; JSON retains the first two pairs as a single split group. Attempting to export over an existing file should report an error and preserve that file.
 4. Select a different input or comparison setting. The old result and export availability should clear. Compare `examples/both-empty/old.txt` and `new.txt` to show the empty state. To demonstrate a readable input error, choose a temporary copy of a source file, rename that copy outside the app, then click Compare.
