@@ -77,3 +77,5 @@ Ali sent results for his four required cases on 2026-12-08 at `fb3b6a78374efa7ef
 - Extended rows are optional coverage and are not needed to clear the minimum.
 - Real pairs, identical controls and synthetic fixtures stay visibly distinct.
 - The submission XML cross-check passed on merged `development` `fb3b6a7`: 25 cases, 5,044 labeled old lines, 4,994 positive mappings, complete target sets match. That verifies schema and label equivalence, not the missing personal checks.
+
+— Mujtaba

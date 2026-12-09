@@ -148,3 +148,5 @@ java --module-path <javafx-libs> --add-modules javafx.controls \
 
 - Collect Ayden's, Aadi's and Ali's personal verification records and update the tracker. Their rows are still pending.
 - Merge PR #47 after Ali's consolidated review of #35; the evidence and display check are complete on `fb3b6a7`.
+
+— Mujtaba
