@@ -21,7 +21,7 @@ Ayden prepared the initial shared foundation to unblock the team. Ali owns its o
 
 ## Build and run
 
-Install a JDK 17 or newer and make it available through JAVA_HOME or PATH. The wrapper downloads pinned Maven 3.9.9 on first use; the first build requires internet access for dependencies.
+Install a JDK 17 or newer and make it available through JAVA_HOME or PATH. The wrapper downloads pinned Maven 3.10.2 on first use; the first build requires internet access for dependencies.
 
 Windows PowerShell:
 
