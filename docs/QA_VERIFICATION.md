@@ -2,7 +2,7 @@
 
 Tracking issue: [#35](https://github.com/aydsman/comp3110-line-tracker/issues/35). Contract: [#31](https://github.com/aydsman/comp3110-line-tracker/issues/31).
 
-Status: **in progress — Mujtaba's cases verified; Ayden, Aadi and Ali pending.**
+Status: **in progress — I verified six cases; Ayden and Ali sent case tables on 2026-12-08 but their personal sign-off is still pending; Aadi has not recorded a row.**
 
 #31 requires every teammate to inspect a share of the real file pairs and expected mappings personally. A passing test or an earlier review is not a substitute. Do not change a row to `verified` unless the named person actually opened the source files and checked the mappings.
 
@@ -61,9 +61,21 @@ Positive mapping counts can exceed old-line counts because a split contributes o
 | Ali | pending | | | | |
 | Mujtaba | certifi-main, strip-bom, is-fullwidth-code-point, requests-api, requests-auth, requests-status_codes | 2026-12-05 | 7842533 (manifest sha256 601ac0e3…) | none — all mappings consistent | 3 splits are formatting-only (quote style, moved comment, f-string); confirmed faithful |
 
+I checked the six cases in my row myself against the old and new source and the canonical JSON. I have not changed Ayden's or Ali's rows to `verified` for a case table alone; both messages leave the personal sign-off to the member, so those rows stay `pending` until they confirm the checks themselves.
+
+## Case tables received
+
+Ayden sent results for his four required cases on 2026-12-08 at `38cd2bae8d5cac42e96f8f639dd342c655cb4065`: `requests-version` (14 labeled old lines / 14 positive mappings), `idna-version` (2/2), `is-plain-obj` (10/10) and `is-docker` (29/28). The table totals 55 labeled old lines and 54 positive mappings and reports no corrections or unresolved ambiguities. His message leaves the personal sign-off to him, so his tracker row stays pending.
+
+Ali sent results for his four required cases on 2026-12-08 at `fb3b6a78374efa7ef5df4b016cd45137db8db4ca`: `urllib3-version` (4/4), `escape-string-regexp` (13/11), `is-path-inside` (12/11) and `is-obj` (6/4). The table totals 35 labeled old lines and 30 positive mappings and reports no corrections or unresolved mapping ambiguities. His message also leaves the personal entry pending, so his tracker row stays pending.
+
 ## Minimums
 
+- My six recorded cases alone contain 659 labeled old lines and 660 positive mappings, so the five-pair / 50-mapping minimum is covered on paper. #31 still requires the other three members to record their own personal checks.
+- Ayden's and Ali's tables add 90 labeled old lines and 84 positive mappings, but they are not personal sign-offs, so the minimum is not met until all four members record their own checks.
 - The required core set already provides 13 genuine changed-version pairs and 190 mappings, but the #31 minimum is only met once the four members record their personal checks.
 - Extended rows are optional coverage and are not needed to clear the minimum.
 - Real pairs, identical controls and synthetic fixtures stay visibly distinct.
-- The submission XML cross-check against these verified labels is part of #35 and depends on the `dataset/` export from #34.
+- The submission XML cross-check passed on merged `development` `fb3b6a7`: 25 cases, 5,044 labeled old lines, 4,994 positive mappings, complete target sets match. That verifies schema and label equivalence, not the missing personal checks.
+
+— Mujtaba
