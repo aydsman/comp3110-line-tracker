@@ -66,6 +66,11 @@ jobs:
       - name: Reproduce historical whitespace fix
         if: runner.os == 'Linux'
         run: python scripts/verify_bug_history.py
+      - name: Test and evaluate bug-origin tracing
+        if: runner.os == 'Linux'
+        run: |
+          python scripts/test_trace_bug_origin.py
+          python scripts/evaluate_bug_origin.py > target/bug-origin-evaluation.json
       - name: Build native desktop and CLI package
         shell: bash
         run: |
@@ -107,6 +112,7 @@ jobs:
             target/package-smoke.json
             target/release-qa/
             target/bug-history.json
+            target/bug-origin-evaluation.json
           if-no-files-found: ignore
           retention-days: 14
 

@@ -4,9 +4,9 @@ Track corresponding source-code lines between two UTF-8 file versions through a 
 
 ## Status
 
-The `ali/task-4-release` candidate integrates the backend, desktop interface, shared text/JSON exports, native packaging and QA dataset. Baseline mode matches normalized equality; advanced mode also recovers edits, moves and exact 2–4-line splits. The Java 17 core preserves original text and line numbers and validates complete, exclusive mappings. The desktop offers both modes, an explicit benchmark resource profile, group highlights and exports using the same pipeline and formatters as the CLI.
+The v1.0.0 release integrates the backend, desktop interface, shared text/JSON exports, native packaging and QA dataset. Baseline mode matches normalized equality; advanced mode also recovers edits, moves and exact 2–4-line splits. The Java 17 core preserves original text and line numbers and validates complete, exclusive mappings. The desktop offers both modes, an explicit benchmark resource profile, group highlights and exports using the same pipeline and formatters as the CLI.
 
-Git history preserves Ayden's backend, Aadi's original JavaFX shell and Mujtaba's QA work. Ali's release integration connects the remaining desktop features and extends the runtime package. This is a candidate for reviewed integration into `development`; final QA approval and submission are separate. See [the release handoff](docs/ALI_TASK_4.md), [report](docs/PROJECT_REPORT.md), [demo](docs/DEMO.md) and [packaging](docs/PACKAGING.md).
+Git history preserves Ayden's backend, Aadi's original JavaFX shell and Mujtaba's QA work. Ali's release integration connects the remaining desktop features and extends the runtime package. `main` `8b82cd2b` was released as v1.0.0 from the QA-approved `development` commit `be967fb`; the final QA sign-off and evidence are in [docs/QA_TASK4.md](docs/QA_TASK4.md) and [docs/qa/nov27](docs/qa/nov27). Course submission is handled separately. See [the release handoff](docs/ALI_TASK_4.md), [report](docs/PROJECT_REPORT.md), [demo](docs/DEMO.md) and [packaging](docs/PACKAGING.md).
 
 ## Team
 
