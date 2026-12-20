@@ -15,7 +15,7 @@ Git history preserves Ayden's backend, Aadi's original JavaFX shell and Mujtaba'
 | Ayden | Backend | Baseline matching, SimHash candidates, similarity scoring, conflict resolution and split detection |
 | Aadi | Frontend | JavaFX file selection, side-by-side comparison, mapping highlights and export controls |
 | Ali | Integration | Shared interfaces, file processing, pipeline, CLI/exports, packaging and integration |
-| Mujtaba | QA & Evaluation | Verified 25-file dataset, automated checks, accuracy evaluation and bug reports |
+| Mujtaba | QA & Evaluation | Verified 25-file dataset, check suites, accuracy evaluation and bug reports |
 
 Ayden prepared the initial shared foundation to unblock the team. Ali owns its ongoing integration. Everyone tests and documents their own contribution; another teammate reviews before a task is Done. Bug tracing is a shared later milestone led by Ayden and Ali if required.
 
@@ -57,7 +57,7 @@ An advanced split maps one old line to two through four consecutive new lines. T
 
 Use `./mvnw clean verify` (`.\mvnw.cmd clean verify` on Windows) for a clean build, unit tests, packaging, and integration tests that launch `target/line-tracker.jar`. The `package` phase alone does not run the packaged-JAR integration tests.
 
-For the desktop, run `./mvnw javafx:run` (`.\mvnw.cmd javafx:run` on Windows). Choose the old and new files, select Baseline or Advanced, and compare. Select a result to highlight every mapped fragment; unmatched rows identify additions/deletions. Choose Text or JSON and export to a new filename. Changing files or settings clears stale results.
+For the desktop, run `./mvnw javafx:run` (`.\mvnw.cmd javafx:run` on Windows). Choose the old and new files, select Baseline or Advanced, and compare. Select a result to highlight every mapped fragment; unmatched old rows show `-1`, while added rows identify new-only lines. Choose Text or JSON and export to a new filename. Changing files or settings clears stale results.
 
 ## Native desktop and CLI bundles
 

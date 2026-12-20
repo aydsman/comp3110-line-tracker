@@ -28,7 +28,12 @@ record ComparisonRow(List<Integer> oldLines, List<Integer> newLines, Kind kind) 
   }
 
   String label() {
-    return kind.label + " · " + numbers(oldLines) + " → " + numbers(newLines);
+    return kind.label + " · " + numbers(oldLines) + " → " + newTargets();
+  }
+
+  /** Unmatched old lines show the explicit -1 target used by the shared mapping contract. */
+  private String newTargets() {
+    return kind == Kind.DELETED ? "-1" : numbers(newLines);
   }
 
   private static String numbers(List<Integer> numbers) {

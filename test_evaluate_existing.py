@@ -11,6 +11,7 @@ class ExistingBenchmarkTests(unittest.TestCase):
         self.assertEqual(scores['predicted_pairs'],2)
         self.assertEqual(scores['expected_pairs'],2)
         self.assertEqual(scores['correct_labeled_old_lines'],1)
+        self.assertEqual(scores['incorrect_labeled_old_lines'],2)
         self.assertEqual(scores['spurious'],1)
         self.assertEqual(scores['eliminate'],1)
         self.assertEqual(scores['change'],0)
@@ -19,7 +20,14 @@ class ExistingBenchmarkTests(unittest.TestCase):
         self.assertEqual(score_reference({1:{2,3}}, {(1,2),(1,3)})['labeled_line_accuracy'],1)
         partial=score_reference({1:{2,3}}, {(1,2)})
         self.assertEqual(partial['change'],1)
+        self.assertEqual(partial['incorrect_labeled_old_lines'],1)
         self.assertAlmostEqual(partial['f1'],2/3)
+
+    def test_zero_labeled_lines_has_no_accuracy(self):
+        scores=score_reference({},set())
+        self.assertEqual(scores['labeled_old_lines'],0)
+        self.assertEqual(scores['incorrect_labeled_old_lines'],0)
+        self.assertIsNone(scores['labeled_line_accuracy'])
 
     def test_version_one_is_source_not_a_second_reference(self):
         buffer=io.BytesIO()

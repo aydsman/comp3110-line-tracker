@@ -158,6 +158,9 @@ final class GuiSmokeRunner {
               app.highlightedNewLines().isEmpty()
                   && app.highlightedOldLines().equals(Set.copyOf(deleted.oldLines())),
               "Deleted-line selection highlights only the old side");
+          check(
+              deleted.label().endsWith("→ -1"),
+              "Unmatched old lines display the explicit -1 target");
           return null;
         });
     checkExports(folder, oldPath, newPath, ComparisonService.Mode.ADVANCED);

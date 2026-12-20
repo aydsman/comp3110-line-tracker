@@ -5,7 +5,7 @@ Ali's Task 2 connects Ayden's advanced backend to the existing validated pipelin
 ## Commands and options
 
 ```text
-java -jar target/line-tracker.jar map OLD NEW [--advanced] [--format text|json] [--output FILE] [--max-lcs-cells N] [--candidate-limit N] [--context-radius N] [--minimum-score N]
+java -jar target/line-tracker.jar map OLD NEW [--advanced] [--format text|json|table] [--output FILE] [--max-lcs-cells N] [--candidate-limit N] [--context-radius N] [--minimum-score N]
 ```
 
 Options follow both paths and may appear in any order, once each. Quote paths containing spaces. `--help` prints usage and exits successfully. Unknown options, repeated options, missing values and invalid values return exit code 2. Comparison, file-read and export-write errors return 1; successful comparison/help returns 0.
@@ -13,7 +13,7 @@ Options follow both paths and may appear in any order, once each. Quote paths co
 | Option | Default | Accepted value and effect |
 | --- | --- | --- |
 | `--advanced` | Off | Select Ayden's edited/moved/exact-split matcher; otherwise use baseline LCS. |
-| `--format` | `text` | `text` or `json`; both are produced by shared formatter APIs. |
+| `--format` | `text` | `text`, `json`, or `table`; all three use shared formatter APIs. |
 | `--output` | Standard output | Create a new UTF-8 file. Existing destinations are refused. |
 | `--max-lcs-cells` | `4000000` | Positive Java `long` within its representable range; LCS memory guard in both modes. |
 | `--candidate-limit` | `15` | Positive Java `int`; requires `--advanced`. |
@@ -42,6 +42,12 @@ With `--output`, standard output is empty; unmatched-line diagnostics remain on 
 ```
 
 The CLI prints unmatched old/new lists separately to standard error. Mujtaba's current evaluator runs the unchanged `map OLD NEW` command and reads only strict text pairs. It does not consume JSON or select advanced matching; extending the evaluator is a separate coordinated change.
+
+## Complete mapping table
+
+Use `--format table` to show one-based original line numbers for every old line. A line with no match gets `-1`; an exact split gets one row per new fragment and no `-1` row. Rows are sorted by old line and then new line. The header is always present, even for an empty old file. Table output uses LF and supports `--output` with the same no-overwrite protection as text and JSON. New-only lines remain on standard error rather than appearing as fake old-line numbers.
+
+For the desktop display in [#33](https://github.com/aydsman/comp3110-line-tracker/issues/33), use `TableMappingFormatter.rows(result)` on the validated result from the loaded source snapshots. Each immutable row provides `oldLine()` and `newLine()`; compare the latter to `TableMappingFormatter.UNMATCHED` before indexing the new source. Keep `result.matches()` for split-group highlighting and `result.added()` for new-only lines. Do not parse the printed table or change the existing text and JSON exports.
 
 ## Prediction JSON version 1
 

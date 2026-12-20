@@ -157,9 +157,110 @@ class ExportCliIT {
     CliResult result = run("map", "--help");
     assertEquals(0, result.exitCode(), result.stderr());
     assertTrue(result.stdout().startsWith("Usage:"), result.stdout());
-    assertTrue(result.stdout().contains("--format"), result.stdout());
+    assertTrue(result.stdout().contains("--format text|json|table"), result.stdout());
     assertTrue(result.stdout().contains("--output"), result.stdout());
     assertEquals("", result.stderr());
+  }
+
+  @Test
+  void packagedTableShowsEveryOldLineAndKeepsNewOnlyLinesSeparate() throws Exception {
+    var result =
+        table(
+            input("old.txt", "alpha\nremoved\ngamma\n"),
+            input("new.txt", "inserted\nalpha\ngamma\nadded\n"));
+    assertEquals(
+        """
+        Old file line | New file line
+        1             | 2
+        2             | -1
+        3             | 3
+        """,
+        result.stdout());
+    assertEquals("Unmatched old lines: [2]\nUnmatched new lines: [1, 4]\n", result.stderr());
+  }
+
+  @Test
+  void packagedTableHandlesNoMatchesAndEmptyOldInput() throws Exception {
+    Path oldFile = input("old.txt", "alpha\nbeta\n");
+    Path newFile = input("new.txt", "gamma\n");
+    Path empty = input("empty.txt", "");
+    String header = "Old file line | New file line\n";
+    assertEquals(
+        header + "1             | -1\n2             | -1\n", table(oldFile, newFile).stdout());
+    assertEquals(
+        header + "1             | -1\n2             | -1\n", table(oldFile, empty).stdout());
+    assertEquals(header, table(empty, newFile).stdout());
+    assertEquals(header, table(empty, empty).stdout());
+  }
+
+  @Test
+  void packagedTableKeepsRecoveredEditsAndMovesAtOriginalPositions() throws Exception {
+    var edited =
+        table(
+            input("old edit.txt", "before alpha\nint count = 1;\nafter beta\n"),
+            input("new edit.txt", "before alpha\nint count = 2;\nafter beta\n"),
+            "--advanced");
+    assertEquals(
+        """
+        Old file line | New file line
+        1             | 1
+        2             | 2
+        3             | 3
+        """,
+        edited.stdout());
+
+    var moved =
+        table(
+            input("old move.txt", "move this\nanchor a\nanchor b\n"),
+            input("new move.txt", "anchor a\nanchor b\nmove this\n"),
+            "--advanced");
+    assertEquals(
+        """
+        Old file line | New file line
+        1             | 3
+        2             | 1
+        3             | 2
+        """,
+        moved.stdout());
+  }
+
+  @Test
+  void packagedTableEmitsAllSplitTargetsAndWritesOnlyNewFiles() throws Exception {
+    Path oldFile = input("old.txt", "calculateAccountTotal + tax\ncalculateAccountTotal + tax\n");
+    Path newFile = input("new.txt", "calculateAccountTotal\n+ tax\n");
+    Path output = temp.resolve("mapping table.txt");
+    String expected =
+        """
+        Old file line | New file line
+        1             | 1
+        1             | 2
+        2             | -1
+        """;
+    assertEquals(expected, table(oldFile, newFile, "--advanced").stdout());
+    var exported = table(oldFile, newFile, "--advanced", "--output", output.toString());
+    assertEquals("", exported.stdout());
+    assertEquals(expected, Files.readString(output, StandardCharsets.UTF_8));
+
+    assertFailure(
+        run(
+            "map",
+            oldFile.toString(),
+            newFile.toString(),
+            "--format",
+            "table",
+            "--output",
+            output.toString()));
+    assertEquals(expected, Files.readString(output, StandardCharsets.UTF_8));
+  }
+
+  private CliResult table(Path oldFile, Path newFile, String... options) throws Exception {
+    var arguments =
+        new ArrayList<>(
+            List.of("map", oldFile.toString(), newFile.toString(), "--format", "table"));
+    arguments.addAll(List.of(options));
+    CliResult result = run(arguments.toArray(String[]::new));
+    assertEquals(0, result.exitCode(), result.stderr());
+    return result;
   }
 
   private Path input(String name, String content) throws IOException {

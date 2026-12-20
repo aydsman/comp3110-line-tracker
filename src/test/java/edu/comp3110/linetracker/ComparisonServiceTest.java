@@ -70,7 +70,7 @@ class ComparisonServiceTest {
             new ComparisonRow(List.of(), List.of(3), ComparisonRow.Kind.ADDED)),
         session.rows());
     assertEquals("Split · 1 → 1, 2", session.rows().get(0).label());
-    assertTrue(session.rows().get(1).label().startsWith("Deleted (unmatched old)"));
+    assertEquals("Deleted (unmatched old) · 2 → -1", session.rows().get(1).label());
     assertTrue(session.rows().get(2).label().startsWith("Added (unmatched new)"));
     assertEquals(
         Set.of(1, 2),

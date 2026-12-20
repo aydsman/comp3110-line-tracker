@@ -11,7 +11,7 @@ public final class Main {
       """
       Usage: line-tracker map OLD NEW [options]
         --advanced                 Recover edited, moved and split lines
-        --format text|json         Output format (default: text)
+        --format text|json|table   Output format (default: text; table shows unmatched old lines as -1)
         --output FILE              Create a new UTF-8 export file instead of stdout
         --max-lcs-cells N          LCS memory guard (default: 4000000)
         --candidate-limit N        Advanced candidate count (default: 15)
@@ -45,9 +45,11 @@ public final class Main {
           new MappingPipeline(options.advanced() ? new AdvancedMatcher() : new BaselineMatcher())
               .compare(options.oldPath(), options.newPath(), options.config());
       String export =
-          options.json()
-              ? JsonMappingFormatter.format(result)
-              : TextMappingFormatter.format(result);
+          switch (options.format()) {
+            case TEXT -> TextMappingFormatter.format(result);
+            case JSON -> JsonMappingFormatter.format(result);
+            case TABLE -> TableMappingFormatter.format(result);
+          };
       if (options.output() == null) {
         out.print(export);
       } else {
