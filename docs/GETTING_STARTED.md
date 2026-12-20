@@ -87,3 +87,10 @@ Open the pull request's Checks tab or Actions and select the Java build run for 
 Dependabot configuration proposes weekly Maven and GitHub Actions updates targeting development after the configuration exists on the default branch. Dependency updates require the same review and CI; they are not automatically merged. When the first reviewed release reaches main, verify Dependabot is active in the repository's dependency settings.
 
 The release-candidate branch combines the JavaFX shell with baseline, advanced and split matching. Final desktop controls, packaging and release QA are being verified together. See ARCHITECTURE.md for the shared interface and current limitations.
+
+## Optional: trace a known bug fix through Git history
+
+Use a full-history clone and the built CLI JAR. Run
+`python scripts/trace_bug_origin.py --fix REVISION --file REPO_RELATIVE_PATH`
+to obtain candidate introducing commits and their traced lines. See
+[the bonus method, demo and evaluation](BUG_ORIGIN_TRACING.md).
