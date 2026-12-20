@@ -2,7 +2,7 @@
 
 Tracking issue: [#35](https://github.com/aydsman/comp3110-line-tracker/issues/35). Coordination and metric contract: [#31](https://github.com/aydsman/comp3110-line-tracker/issues/31). This is evaluation evidence for the later report, not a report and not a course submission.
 
-Status: **implementation complete; final evidence rerun on integrated `development` `fb3b6a7` after #32, #34 and #46 merged**. The desktop `-1` label is merged and the real-window smoke check passes on that revision. Human verification from Ayden, Aadi and Ali is still pending, so #35 remains open.
+Status: **implementation complete; final evidence rerun on integrated `development` `fb3b6a7` after #32, #34 and #46 merged; PR #47 merged at `d4e7c174`**. The desktop `-1` label is merged and the real-window smoke check passes on that revision. Ayden and Ali confirmed personal review of their four cases each on 2026-12-20; Aadi's personal verification record is still pending, so #35 remains open.
 
 ## Primary metric
 
@@ -31,6 +31,8 @@ An old line is correct only when its complete predicted target set equals its gr
 Settings were frozen before these runs and the reserved test partition was not used for tuning; it is reported separately from development.
 
 All ten final runs on `fb3b6a7` completed without timeouts. The only failures are the two default 4m resource-guard cases described below; they stay visible as incomplete rather than being dropped.
+
+PR #47 merged into `development` at `d4e7c1745e46a5852e99146694e2ef3dd37878a9`. It changed only QA docs and evidence JSON, so the evaluated application code is unchanged from `fb3b6a7`.
 
 ## Fresh-clone check
 
@@ -113,7 +115,7 @@ Verification is **partially recorded**. The tracker in [QA_VERIFICATION.md](QA_V
 
 I recorded six cases: `certifi-main`, `strip-bom`, `is-fullwidth-code-point`, `requests-api`, `requests-auth` and `requests-status_codes`. Those six cover 659 labeled old lines and 660 positive mappings, well above the five-pair / 50-mapping minimum on their own.
 
-Ayden and Ali each sent a case table for their four required cases on 2026-12-08. Ayden's table covers `requests-version`, `idna-version`, `is-plain-obj` and `is-docker` at `38cd2ba` (55 labeled old lines, 54 positive mappings); Ali's covers `urllib3-version`, `escape-string-regexp`, `is-path-inside` and `is-obj` at `fb3b6a7` (35 labeled old lines, 30 positive mappings). Both tables report no corrections or unresolved ambiguities, but each message leaves the personal sign-off to the member, so I have not marked those rows verified. Aadi has not sent a record. The dataset is therefore not yet human-verified by all four members and #35 cannot close.
+Ayden and Ali each sent a case table for their four required cases on 2026-12-08. Ayden's table covers `requests-version`, `idna-version`, `is-plain-obj` and `is-docker` at `38cd2ba` (55 labeled old lines, 54 positive mappings, one unmatched old line). He confirmed on 2026-12-20 that he personally reviewed those four cases at `d4e7c174`, with no corrections or unresolved ambiguities, so I marked his four rows verified. Ali's table covers `urllib3-version`, `escape-string-regexp`, `is-path-inside` and `is-obj` at `fb3b6a7` (35 labeled old lines, 30 positive mappings, five unmatched old lines). He confirmed in chat on 2026-12-20 that he personally checked the same four cases at `d4e7c174`; the four case directories match `fb3b6a7` byte-for-byte, and he reported no additional corrections or ambiguities, so I marked his four rows verified. Ayden also confirmed on 2026-12-20 that he personally reviewed Aadi's three core cases, `flask-main`, `is-unicode-supported` and `path-exists` (44 positive mappings), with no issues reported and no revision specified. I record that as additional coverage under Ayden's name, not as Aadi's sign-off. Aadi has not sent a record. The dataset is therefore not yet human-verified by all four members and #35 cannot close.
 
 ## Submission XML cross-check
 
@@ -146,7 +148,7 @@ java --module-path <javafx-libs> --add-modules javafx.controls \
 
 ## Remaining work in #35
 
-- Collect Ayden's, Aadi's and Ali's personal verification records and update the tracker. Their rows are still pending.
-- Merge PR #47 after Ali's consolidated review of #35; the evidence and display check are complete on `fb3b6a7`.
+- Collect Aadi's personal verification record and update the tracker. His row is still pending; Ayden's, Ali's and my rows are verified.
+- PR #47 is merged; the evidence and display check are complete on `fb3b6a7`, whose application code is unchanged at `d4e7c174`. Keep #35 open until the remaining verification rows are recorded and this tracker update is reviewed.
 
 — Mujtaba
