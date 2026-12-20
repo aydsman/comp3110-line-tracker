@@ -30,7 +30,7 @@
     "reviewed_revision": "0d28b349f3d243a4fa5aed32ab951d78f300b2f9",
     "canonical_expected": "datasets/new/certifi-main/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       1,
       2,
@@ -78,7 +78,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/escape-string-regexp/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "8fe6a231a28366473fafff481fab2c9bc225a305c7b1af9296c35b19dbfd9841"
   },
@@ -111,7 +111,7 @@
     "reviewed_revision": "0d28b349f3d243a4fa5aed32ab951d78f300b2f9",
     "canonical_expected": "datasets/new/flask-main/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "5e93a73a8246f102d037a597bc6b8bbefa6a797ac0aaa1cb34fd9ed698216546"
   },
@@ -143,7 +143,7 @@
     "reviewed_revision": "0d28b349f3d243a4fa5aed32ab951d78f300b2f9",
     "canonical_expected": "datasets/new/idna-version/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "0161fdaa479b861d55e85d22009ba317eceaa4d17a05e1fef307e6da08df3150"
   },
@@ -182,7 +182,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/is-docker/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       23
     ],
@@ -223,7 +223,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/is-fullwidth-code-point/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       3,
       48,
@@ -265,7 +265,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/is-obj/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "2b8a70a4bf420f69d179e6cc46909ac81226785c5a1b9ccfaf4b93416301a12e"
   },
@@ -303,7 +303,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/is-path-inside/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       5
     ],
@@ -340,7 +340,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/is-plain-obj/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "1766ccca7f6237cea5e699880967b95116aa8788eaad4b8a2ea236a52ef60d9e"
   },
@@ -422,7 +422,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/is-unicode-supported/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       8
     ],
@@ -463,7 +463,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/path-exists/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "41894bdf8bbeba950d47823d213bdd6db7be5db55c9e6d1734790519f8f962b4"
   },
@@ -539,7 +539,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/requests-api/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "020718f6213376e874cf2c065b70b8a2cedd349f1c22d751637a65cd55b2994b"
   },
@@ -576,7 +576,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/requests-auth/expected.json",
     "case_type": "byte-identical control",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "b0504b751ca9970b731e9e33e39b5a1de198871d040cf2d7fe044737f8eeb15d"
   },
@@ -766,7 +766,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/requests-status_codes/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       108,
       127
@@ -882,7 +882,7 @@
     "reviewed_revision": "0d28b349f3d243a4fa5aed32ab951d78f300b2f9",
     "canonical_expected": "datasets/new/requests-version/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "b6ce9930baf66abf95acbd42fda1aab0fc5e0d1982b2a1ebaa02e9a567d7639b"
   },
@@ -919,7 +919,7 @@
     "review_scope": "Source correspondence and annotation conventions; does not assert personal line-by-line review by Ayden or release approval.",
     "canonical_expected": "datasets/new/strip-bom/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [
       2
     ],
@@ -953,7 +953,7 @@
     "reviewed_revision": "0d28b349f3d243a4fa5aed32ab951d78f300b2f9",
     "canonical_expected": "datasets/new/urllib3-version/expected.json",
     "case_type": "changed-version pair",
-    "human_verification": "pending",
+    "human_verification": "verified",
     "added_new_lines": [],
     "expected_xml_sha256": "c431dfc61e0876ef5a5427600745e81972438ae9ce216f7fba7fe8d74cdb020e"
   }
